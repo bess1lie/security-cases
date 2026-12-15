@@ -47,15 +47,15 @@ footer{border-top:1px solid var(--line);padding:24px 0 40px;color:var(--muted);f
     <h2>API Security Review: apihunter lab</h2>
     <p>Manual triage of a scanner run: 15 raw findings, 8 issues, 4 confirmed. Missing authentication, CORS misconfiguration, debug leak. BOLA and SQL injection were not confirmed.</p>
     <div class="chips"><span class="chip ok">4 confirmed</span><span class="chip warn">2 need context</span><span class="chip">15 raw</span><span class="chip">SARIF + HTML + MD</span></div>
-    <div class="links"><a href="cases/01-api-security-review/sample-report.md">Read the report</a><a href="cases/01-api-security-review/raw/report.md">Raw tool output</a><a href="cases/01-api-security-review/raw/evidence.txt">Evidence</a></div>
+    <div class="links"><a href="cases/01-api-security-review/sample-report.md">Read the report</a><a href="cases/01-api-security-review/evidence.md">Evidence sheet</a><a href="cases/01-api-security-review/raw/report.md">Raw tool output</a></div>
   </article>
 
   <article class="case">
     <div class="case-head"><span class="kicker">Case 02 · GraphQL</span><span class="kicker">2026-12-15</span></div>
     <h2>GraphQL Review: DVGA</h2>
-    <p>Schema discovery and risk classification against Damn Vulnerable GraphQL Application. Introspection was enabled and the scanner stored 21 types, 12 queries and 7 mutations.</p>
-    <div class="chips"><span class="chip warn">Introspection enabled</span><span class="chip">8 risk findings</span><span class="chip">21 types</span><span class="chip">SARIF</span></div>
-    <div class="links"><a href="cases/02-graphql-dvga/report.md">Read the report</a><a href="cases/02-graphql-dvga/raw/gqlhunter.sarif">SARIF</a></div>
+    <p>Schema discovery and risk classification against Damn Vulnerable GraphQL Application. Introspection was enabled, the scanner stored 21 application types, and a manual check confirmed an unauthenticated <code>users</code> query returning <code>admin</code> and <code>operator</code>.</p>
+    <div class="chips"><span class="chip ok">1 confirmed</span><span class="chip warn">8 heuristic</span><span class="chip warn">Introspection enabled</span><span class="chip">21 app types</span></div>
+    <div class="links"><a href="cases/02-graphql-dvga/report.md">Read the report</a><a href="cases/02-graphql-dvga/evidence.md">Evidence sheet</a><a href="cases/02-graphql-dvga/raw/gqlhunter.sarif">SARIF</a></div>
   </article>
 </main>
 <footer><div class="wrap">bess1lie · Almaty, Kazakhstan · <a href="https://t.me/bessiliehh">Telegram</a> · <a href="https://github.com/bess1lie">GitHub</a></div></footer>
