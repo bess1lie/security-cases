@@ -65,6 +65,8 @@
     RU[el.getAttribute("data-i18n")] = el.innerHTML;
   });
 
+  var isReport = document.querySelector(".report-body") !== null;
+
   function applyLang(lang) {
     nodes.forEach(function (el) {
       var key = el.getAttribute("data-i18n");
@@ -74,10 +76,13 @@
 
     root.setAttribute("data-lang", lang);
     root.lang = lang;
-    document.title = lang === "en" ? EN_TITLE : RU_TITLE;
 
-    var meta = document.querySelector('meta[name="description"]');
-    if (meta) meta.setAttribute("content", lang === "en" ? EN_DESC : RU_DESC);
+    if (!isReport) {
+      document.title = lang === "en" ? EN_TITLE : RU_TITLE;
+
+      var meta = document.querySelector('meta[name="description"]');
+      if (meta) meta.setAttribute("content", lang === "en" ? EN_DESC : RU_DESC);
+    }
 
     document.querySelectorAll("[data-lang-btn]").forEach(function (btn) {
       btn.setAttribute("aria-pressed", String(btn.getAttribute("data-lang-btn") === lang));

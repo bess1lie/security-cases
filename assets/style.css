@@ -474,3 +474,8 @@ footer { border-top: 1px solid var(--ink); padding: 22px 0 40px; }
   .report-meta { grid-template-columns: 1fr; }
   .anchor { opacity: 0.5; }
 }
+
+/* Two language bodies per report: RU is the default, EN replaces it. */
+.report-body[lang="en"] { display: none; }
+[data-lang="en"] .report-body[lang="ru"] { display: none; }
+[data-lang="en"] .report-body[lang="en"] { display: block; }

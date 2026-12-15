@@ -1,9 +1,9 @@
 <!doctype html>
-<html lang="en">
+<html lang="ru">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>gqlhunter — GraphQL Schema Report · bess1lie studio</title>
+<title>gqlhunter — отчёт по схеме GraphQL · bess1lie studio</title>
 <meta name="description" content="GraphQL discovery and risk classification against Damn Vulnerable GraphQL Application.">
 <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="../../assets/fonts/JetBrainsMono-Regular.otf" as="font" type="font/otf" crossorigin>
@@ -11,6 +11,7 @@
 (function () {
   try {
     if (localStorage.getItem("bess-theme") === "dark") document.documentElement.setAttribute("data-theme", "dark");
+    if (localStorage.getItem("bess-lang") === "en") document.documentElement.setAttribute("data-lang", "en");
   } catch (e) { /* storage can be disabled */ }
 })();
 </script>
@@ -25,6 +26,10 @@
       <div class="topline-right">
         <span class="stamp">Public · no client data</span>
         <div class="controls">
+          <div class="seg" role="group" aria-label="Language">
+            <button type="button" data-lang-btn="ru" aria-pressed="true">RU</button>
+            <button type="button" data-lang-btn="en" aria-pressed="false">EN</button>
+          </div>
           <button type="button" class="theme-toggle" id="themeToggle" aria-label="Toggle theme" aria-pressed="false" title="Theme">
             <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg>
             <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4M2 12h2m16 0h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
@@ -35,47 +40,34 @@
   </div>
 </header>
 <main class="wrap report">
-  <header class="report-head">
-    <p class="mono report-kicker">Case 02 · GraphQL review</p>
-    <h1 class="report-title">gqlhunter — GraphQL Schema Report</h1>
-    <dl class="report-meta mono">
-      <div><dt>Target</dt><dd>DVGA</dd></div>
-      <div><dt>Date</dt><dd>2026-12-15</dd></div>
-      <div><dt>Report</dt><dd>English</dd></div>
-      <div><dt>Contact</dt><dd>t.me/bessiliehh</dd></div>
-    </dl>
-    <ul class="stamps"><li class="stamp stamp--red">1 confirmed</li><li class="stamp stamp--dashed">8 heuristic</li><li class="stamp stamp--info">Introspection open</li></ul>
-    <p class="report-links"><a href="evidence.html">Evidence</a><a href="raw/gqlhunter.sarif">SARIF</a></p>
-  </header>
-<nav class="toc" aria-label="Contents"><p class="mono toc-title">Index</p><ol><li class="toc-h2"><a href="#discovered-endpoints">Discovered Endpoints</a></li>
-<li class="toc-h2"><a href="#schema-overview">Schema Overview</a></li>
-<li class="toc-h3"><a href="#queries-12">Queries (12)</a></li>
-<li class="toc-h3"><a href="#mutations-7">Mutations (7)</a></li>
-<li class="toc-h2"><a href="#risk-findings">Risk Findings</a></li>
-<li class="toc-h2"><a href="#auth-analysis">Auth Analysis</a></li></ol></nav>
+<div class="report-body" lang="ru">
+<p class="mono report-kicker">Case 02 · GraphQL review</p>
+<h1 id="ru-gqlhunter-graphql">gqlhunter — отчёт по схеме GraphQL</h1>
+<dl class="report-meta mono"><div><dt>Target</dt><dd>DVGA</dd></div><div><dt>Date</dt><dd>2026-12-15</dd></div><div><dt>Languages</dt><dd>RU · EN</dd></div><div><dt>Contact</dt><dd>t.me/bessiliehh</dd></div></dl><ul class="stamps"><li class="stamp stamp--red">1 confirmed</li><li class="stamp stamp--dashed">8 heuristic</li><li class="stamp stamp--info">Introspection open</li></ul><p class="report-links"><a href="evidence.html">Evidence</a><a href="raw/gqlhunter.sarif">SARIF</a></p>
+<nav class="toc" aria-label="Contents"><p class="mono toc-title">Index</p><ol><li class="toc-h2"><a href="#ru-_1">Найденные эндпоинты</a></li><li class="toc-h2"><a href="#ru-_2">Обзор схемы</a></li><li class="toc-h3"><a href="#ru-queries-12">Queries (12)</a></li><li class="toc-h3"><a href="#ru-mutations-7">Mutations (7)</a></li><li class="toc-h2"><a href="#ru--">Риск-находки</a></li><li class="toc-h2"><a href="#ru-_3">Анализ аутентификации</a></li></ol></nav>
 
 <blockquote>
-<p><strong>Disclaimer:</strong> All findings below are <strong>heuristic</strong> — based on field/argument names.
-"Potential" means manual verification is required, <em>not</em> confirmed vulnerability.
-This tool performs detection-only analysis; mutations are never executed automatically.</p>
+<p><strong>Дисклеймер:</strong> все находки ниже <strong>эвристические</strong> — основаны на именах полей и аргументов.
+«Возможный» значит, что нужна ручная проверка, а не подтверждённая уязвимость.
+Инструмент выполняет только обнаружение; мутации никогда не выполняются автоматически.</p>
 </blockquote>
-<p><strong>Target:</strong> http://127.0.0.1:5013/graphql
-<strong>Scan Run ID:</strong> 1
-<strong>Date:</strong> 2026-12-15 17:22:10</p>
+<p><strong>Цель:</strong> http://127.0.0.1:5013/graphql
+<strong>ID прогона:</strong> 1
+<strong>Дата:</strong> 2026-12-15 17:22:10</p>
 <hr />
-<h2 id="discovered-endpoints">Discovered Endpoints<a class="anchor" href="#discovered-endpoints" aria-label="Link to section">#</a></h2>
+<h2 id="ru-_1">Найденные эндпоинты<a class="anchor" href="#ru-_1" aria-label="Link to section">#</a></h2>
 <ul>
-<li><strong>http://127.0.0.1:5013/graphql</strong> — status: <code>enabled</code></li>
+<li><strong>http://127.0.0.1:5013/graphql</strong> — статус: <code>enabled</code></li>
 </ul>
 <hr />
-<h2 id="schema-overview">Schema Overview<a class="anchor" href="#schema-overview" aria-label="Link to section">#</a></h2>
+<h2 id="ru-_2">Обзор схемы<a class="anchor" href="#ru-_2" aria-label="Link to section">#</a></h2>
 <ul>
-<li><strong>Query Type:</strong> <code>Query</code></li>
-<li><strong>Mutation Type:</strong> <code>Mutation</code></li>
-<li><strong>Subscription Type:</strong> <code>—</code></li>
-<li><strong>Total Types:</strong> 21</li>
+<li><strong>Тип Query:</strong> <code>Query</code></li>
+<li><strong>Тип Mutation:</strong> <code>Mutation</code></li>
+<li><strong>Тип Subscription:</strong> <code>—</code></li>
+<li><strong>Всего типов:</strong> 21</li>
 </ul>
-<h3 id="queries-12">Queries (12)<a class="anchor" href="#queries-12" aria-label="Link to section">#</a></h3>
+<h3 id="ru-queries-12">Queries (12)<a class="anchor" href="#ru-queries-12" aria-label="Link to section">#</a></h3>
 <table>
 <thead>
 <tr>
@@ -147,7 +139,7 @@ This tool performs detection-only analysis; mutations are never executed automat
 </tr>
 </tbody>
 </table>
-<h3 id="mutations-7">Mutations (7)<a class="anchor" href="#mutations-7" aria-label="Link to section">#</a></h3>
+<h3 id="ru-mutations-7">Mutations (7)<a class="anchor" href="#ru-mutations-7" aria-label="Link to section">#</a></h3>
 <table>
 <thead>
 <tr>
@@ -195,7 +187,7 @@ This tool performs detection-only analysis; mutations are never executed automat
 </tbody>
 </table>
 <hr />
-<h2 id="risk-findings">Risk Findings<a class="anchor" href="#risk-findings" aria-label="Link to section">#</a></h2>
+<h2 id="ru--">Риск-находки<a class="anchor" href="#ru--" aria-label="Link to section">#</a></h2>
 <table>
 <thead>
 <tr>
@@ -248,10 +240,216 @@ This tool performs detection-only analysis; mutations are never executed automat
 </tbody>
 </table>
 <hr />
-<h2 id="auth-analysis">Auth Analysis<a class="anchor" href="#auth-analysis" aria-label="Link to section">#</a></h2>
+<h2 id="ru-_3">Анализ аутентификации<a class="anchor" href="#ru-_3" aria-label="Link to section">#</a></h2>
+<p><em>Результатов нет. Сначала запустите <code>gqlhunter auth</code>.</em></p>
+<hr />
+<p><em>Отчёт сгенерирован <a href="https://github.com/bess1lie/gqlhunter">gqlhunter</a> v0.3.0</em></p>
+</div>
+<div class="report-body" lang="en">
+<p class="mono report-kicker">Case 02 · GraphQL review</p>
+<h1 id="en-gqlhunter-graphql-schema-report">gqlhunter — GraphQL Schema Report</h1>
+<dl class="report-meta mono"><div><dt>Target</dt><dd>DVGA</dd></div><div><dt>Date</dt><dd>2026-12-15</dd></div><div><dt>Languages</dt><dd>RU · EN</dd></div><div><dt>Contact</dt><dd>t.me/bessiliehh</dd></div></dl><ul class="stamps"><li class="stamp stamp--red">1 confirmed</li><li class="stamp stamp--dashed">8 heuristic</li><li class="stamp stamp--info">Introspection open</li></ul><p class="report-links"><a href="evidence.html">Evidence</a><a href="raw/gqlhunter.sarif">SARIF</a></p>
+<nav class="toc" aria-label="Contents"><p class="mono toc-title">Index</p><ol><li class="toc-h2"><a href="#en-discovered-endpoints">Discovered Endpoints</a></li><li class="toc-h2"><a href="#en-schema-overview">Schema Overview</a></li><li class="toc-h3"><a href="#en-queries-12">Queries (12)</a></li><li class="toc-h3"><a href="#en-mutations-7">Mutations (7)</a></li><li class="toc-h2"><a href="#en-risk-findings">Risk Findings</a></li><li class="toc-h2"><a href="#en-auth-analysis">Auth Analysis</a></li></ol></nav>
+
+<blockquote>
+<p><strong>Disclaimer:</strong> All findings below are <strong>heuristic</strong> — based on field/argument names.
+"Potential" means manual verification is required, <em>not</em> confirmed vulnerability.
+This tool performs detection-only analysis; mutations are never executed automatically.</p>
+</blockquote>
+<p><strong>Target:</strong> http://127.0.0.1:5013/graphql
+<strong>Scan Run ID:</strong> 1
+<strong>Date:</strong> 2026-12-15 17:22:10</p>
+<hr />
+<h2 id="en-discovered-endpoints">Discovered Endpoints<a class="anchor" href="#en-discovered-endpoints" aria-label="Link to section">#</a></h2>
+<ul>
+<li><strong>http://127.0.0.1:5013/graphql</strong> — status: <code>enabled</code></li>
+</ul>
+<hr />
+<h2 id="en-schema-overview">Schema Overview<a class="anchor" href="#en-schema-overview" aria-label="Link to section">#</a></h2>
+<ul>
+<li><strong>Query Type:</strong> <code>Query</code></li>
+<li><strong>Mutation Type:</strong> <code>Mutation</code></li>
+<li><strong>Subscription Type:</strong> <code>—</code></li>
+<li><strong>Total Types:</strong> 21</li>
+</ul>
+<h3 id="en-queries-12">Queries (12)<a class="anchor" href="#en-queries-12" aria-label="Link to section">#</a></h3>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Return Type</th>
+<th>Args</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>audits</code></td>
+<td><code>—</code></td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>deleteAllPastes</code></td>
+<td><code>Boolean</code></td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>me</code></td>
+<td><code>UserObject</code></td>
+<td>[, {, ", n, a, m, e, ", :,  , ", t, o, k, e, n, ", ,,  , ", t, y, p, e, ", :,  , ", S, t, r, i, n, g, ", }, ]</td>
+</tr>
+<tr>
+<td><code>paste</code></td>
+<td><code>PasteObject</code></td>
+<td>[, {, ", n, a, m, e, ", :,  , ", i, d, ", ,,  , ", t, y, p, e, ", :,  , ", I, n, t, ", }, ,,  , {, ", n, a, m, e, ", :,  , ", t, i, t, l, e, ", ,,  , ", t, y, p, e, ", :,  , ", S, t, r, i, n, g, ", }, ]</td>
+</tr>
+<tr>
+<td><code>pastes</code></td>
+<td><code>—</code></td>
+<td>[, {, ", n, a, m, e, ", :,  , ", p, u, b, l, i, c, ", ,,  , ", t, y, p, e, ", :,  , ", B, o, o, l, e, a, n, ", }, ,,  , {, ", n, a, m, e, ", :,  , ", l, i, m, i, t, ", ,,  , ", t, y, p, e, ", :,  , ", I, n, t, ", }, ,,  , {, ", n, a, m, e, ", :,  , ", f, i, l, t, e, r, ", ,,  , ", t, y, p, e, ", :,  , ", S, t, r, i, n, g, ", }, ]</td>
+</tr>
+<tr>
+<td><code>readAndBurn</code></td>
+<td><code>PasteObject</code></td>
+<td>[, {, ", n, a, m, e, ", :,  , ", i, d, ", ,,  , ", t, y, p, e, ", :,  , ", I, n, t, ", }, ]</td>
+</tr>
+<tr>
+<td><code>search</code></td>
+<td><code>—</code></td>
+<td>[, {, ", n, a, m, e, ", :,  , ", k, e, y, w, o, r, d, ", ,,  , ", t, y, p, e, ", :,  , ", S, t, r, i, n, g, ", }, ]</td>
+</tr>
+<tr>
+<td><code>systemDebug</code></td>
+<td><code>String</code></td>
+<td>[, {, ", n, a, m, e, ", :,  , ", a, r, g, ", ,,  , ", t, y, p, e, ", :,  , ", S, t, r, i, n, g, ", }, ]</td>
+</tr>
+<tr>
+<td><code>systemDiagnostics</code></td>
+<td><code>String</code></td>
+<td>[, {, ", n, a, m, e, ", :,  , ", u, s, e, r, n, a, m, e, ", ,,  , ", t, y, p, e, ", :,  , ", S, t, r, i, n, g, ", }, ,,  , {, ", n, a, m, e, ", :,  , ", p, a, s, s, w, o, r, d, ", ,,  , ", t, y, p, e, ", :,  , ", S, t, r, i, n, g, ", }, ,,  , {, ", n, a, m, e, ", :,  , ", c, m, d, ", ,,  , ", t, y, p, e, ", :,  , ", S, t, r, i, n, g, ", }, ]</td>
+</tr>
+<tr>
+<td><code>systemHealth</code></td>
+<td><code>String</code></td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>systemUpdate</code></td>
+<td><code>String</code></td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>users</code></td>
+<td><code>—</code></td>
+<td>[, {, ", n, a, m, e, ", :,  , ", i, d, ", ,,  , ", t, y, p, e, ", :,  , ", I, n, t, ", }, ]</td>
+</tr>
+</tbody>
+</table>
+<h3 id="en-mutations-7">Mutations (7)<a class="anchor" href="#en-mutations-7" aria-label="Link to section">#</a></h3>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Return Type</th>
+<th>Args</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>createPaste</code></td>
+<td><code>CreatePaste</code></td>
+<td>[, {, ", n, a, m, e, ", :,  , ", b, u, r, n, ", ,,  , ", t, y, p, e, ", :,  , ", B, o, o, l, e, a, n, ", }, ,,  , {, ", n, a, m, e, ", :,  , ", c, o, n, t, e, n, t, ", ,,  , ", t, y, p, e, ", :,  , ", S, t, r, i, n, g, ", }, ,,  , {, ", n, a, m, e, ", :,  , ", p, u, b, l, i, c, ", ,,  , ", t, y, p, e, ", :,  , ", B, o, o, l, e, a, n, ", }, ,,  , {, ", n, a, m, e, ", :,  , ", t, i, t, l, e, ", ,,  , ", t, y, p, e, ", :,  , ", S, t, r, i, n, g, ", }, ]</td>
+</tr>
+<tr>
+<td><code>createUser</code></td>
+<td><code>CreateUser</code></td>
+<td>[, {, ", n, a, m, e, ", :,  , ", u, s, e, r, D, a, t, a, ", ,,  , ", t, y, p, e, ", :,  , ", N, O, N, _, N, U, L, L, ", }, ]</td>
+</tr>
+<tr>
+<td><code>deletePaste</code></td>
+<td><code>DeletePaste</code></td>
+<td>[, {, ", n, a, m, e, ", :,  , ", i, d, ", ,,  , ", t, y, p, e, ", :,  , ", I, n, t, ", }, ]</td>
+</tr>
+<tr>
+<td><code>editPaste</code></td>
+<td><code>EditPaste</code></td>
+<td>[, {, ", n, a, m, e, ", :,  , ", c, o, n, t, e, n, t, ", ,,  , ", t, y, p, e, ", :,  , ", S, t, r, i, n, g, ", }, ,,  , {, ", n, a, m, e, ", :,  , ", i, d, ", ,,  , ", t, y, p, e, ", :,  , ", I, n, t, ", }, ,,  , {, ", n, a, m, e, ", :,  , ", t, i, t, l, e, ", ,,  , ", t, y, p, e, ", :,  , ", S, t, r, i, n, g, ", }, ]</td>
+</tr>
+<tr>
+<td><code>importPaste</code></td>
+<td><code>ImportPaste</code></td>
+<td>[, {, ", n, a, m, e, ", :,  , ", h, o, s, t, ", ,,  , ", t, y, p, e, ", :,  , ", N, O, N, _, N, U, L, L, ", }, ,,  , {, ", n, a, m, e, ", :,  , ", p, a, t, h, ", ,,  , ", t, y, p, e, ", :,  , ", N, O, N, _, N, U, L, L, ", }, ,,  , {, ", n, a, m, e, ", :,  , ", p, o, r, t, ", ,,  , ", t, y, p, e, ", :,  , ", I, n, t, ", }, ,,  , {, ", n, a, m, e, ", :,  , ", s, c, h, e, m, e, ", ,,  , ", t, y, p, e, ", :,  , ", N, O, N, _, N, U, L, L, ", }, ]</td>
+</tr>
+<tr>
+<td><code>login</code></td>
+<td><code>Login</code></td>
+<td>[, {, ", n, a, m, e, ", :,  , ", p, a, s, s, w, o, r, d, ", ,,  , ", t, y, p, e, ", :,  , ", S, t, r, i, n, g, ", }, ,,  , {, ", n, a, m, e, ", :,  , ", u, s, e, r, n, a, m, e, ", ,,  , ", t, y, p, e, ", :,  , ", S, t, r, i, n, g, ", }, ]</td>
+</tr>
+<tr>
+<td><code>uploadPaste</code></td>
+<td><code>UploadPaste</code></td>
+<td>[, {, ", n, a, m, e, ", :,  , ", c, o, n, t, e, n, t, ", ,,  , ", t, y, p, e, ", :,  , ", N, O, N, _, N, U, L, L, ", }, ,,  , {, ", n, a, m, e, ", :,  , ", f, i, l, e, n, a, m, e, ", ,,  , ", t, y, p, e, ", :,  , ", N, O, N, _, N, U, L, L, ", }, ]</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="en-risk-findings">Risk Findings<a class="anchor" href="#en-risk-findings" aria-label="Link to section">#</a></h2>
+<table>
+<thead>
+<tr>
+<th>Severity</th>
+<th>Category</th>
+<th>Detail</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>medium</strong></td>
+<td>field_name_heuristic</td>
+<td>None</td>
+</tr>
+<tr>
+<td><strong>medium</strong></td>
+<td>field_name_heuristic</td>
+<td>None</td>
+</tr>
+<tr>
+<td><strong>critical</strong></td>
+<td>field_name_heuristic</td>
+<td>IDOR candidate args: id</td>
+</tr>
+<tr>
+<td><strong>medium</strong></td>
+<td>field_name_heuristic</td>
+<td>IDOR candidate args: id</td>
+</tr>
+<tr>
+<td><strong>info</strong></td>
+<td>field_name_heuristic</td>
+<td>None</td>
+</tr>
+<tr>
+<td><strong>info</strong></td>
+<td>field_name_heuristic</td>
+<td>None</td>
+</tr>
+<tr>
+<td><strong>medium</strong></td>
+<td>field_name_heuristic</td>
+<td>None</td>
+</tr>
+<tr>
+<td><strong>critical</strong></td>
+<td>field_name_heuristic</td>
+<td>None</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="en-auth-analysis">Auth Analysis<a class="anchor" href="#en-auth-analysis" aria-label="Link to section">#</a></h2>
 <p><em>No auth analysis results. Run <code>gqlhunter auth</code> first.</em></p>
 <hr />
 <p><em>Report generated by <a href="https://github.com/bess1lie/gqlhunter">gqlhunter</a> v0.3.0</em></p>
+</div>
   <p class="report-back"><a href="../../index.html">← All cases</a></p>
 </main>
 <footer>

@@ -1,9 +1,9 @@
 <!doctype html>
-<html lang="en">
+<html lang="ru">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Evidence sheet — GraphQL Review · bess1lie studio</title>
+<title>Лист доказательств — аудит GraphQL · bess1lie studio</title>
 <meta name="description" content="Introspection output, the unauthenticated user listing, and the heuristic findings that were not confirmed.">
 <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="../../assets/fonts/JetBrainsMono-Regular.otf" as="font" type="font/otf" crossorigin>
@@ -11,6 +11,7 @@
 (function () {
   try {
     if (localStorage.getItem("bess-theme") === "dark") document.documentElement.setAttribute("data-theme", "dark");
+    if (localStorage.getItem("bess-lang") === "en") document.documentElement.setAttribute("data-lang", "en");
   } catch (e) { /* storage can be disabled */ }
 })();
 </script>
@@ -25,6 +26,10 @@
       <div class="topline-right">
         <span class="stamp">Public · no client data</span>
         <div class="controls">
+          <div class="seg" role="group" aria-label="Language">
+            <button type="button" data-lang-btn="ru" aria-pressed="true">RU</button>
+            <button type="button" data-lang-btn="en" aria-pressed="false">EN</button>
+          </div>
           <button type="button" class="theme-toggle" id="themeToggle" aria-label="Toggle theme" aria-pressed="false" title="Theme">
             <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg>
             <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4M2 12h2m16 0h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
@@ -35,28 +40,55 @@
   </div>
 </header>
 <main class="wrap report">
-  <header class="report-head">
-    <p class="mono report-kicker">Case 02 · Evidence</p>
-    <h1 class="report-title">Evidence sheet — GraphQL Review</h1>
-    <dl class="report-meta mono">
-      <div><dt>Target</dt><dd>DVGA</dd></div>
-      <div><dt>Date</dt><dd>2026-12-15</dd></div>
-      <div><dt>Report</dt><dd>English</dd></div>
-      <div><dt>Contact</dt><dd>t.me/bessiliehh</dd></div>
-    </dl>
-    <ul class="stamps"><li class="stamp stamp--red">1 confirmed</li><li class="stamp stamp--dashed">8 heuristic</li></ul>
-    <p class="report-links"><a href="report.html">Report</a><a href="raw/gqlhunter.sarif">SARIF</a></p>
-  </header>
-<nav class="toc" aria-label="Contents"><p class="mono toc-title">Index</p><ol><li class="toc-h2"><a href="#1-introspection-is-enabled">1. Introspection is enabled</a></li>
-<li class="toc-h2"><a href="#2-unauthenticated-user-listing-confirmed">2. Unauthenticated user listing — confirmed</a></li>
-<li class="toc-h2"><a href="#3-public-paste-metadata">3. Public paste metadata</a></li>
-<li class="toc-h2"><a href="#4-gqlhunter-heuristic-findings-8-none-confirmed">4. gqlhunter heuristic findings — 8, none confirmed</a></li>
-<li class="toc-h2"><a href="#5-numbers-that-do-not-match-at-first-glance">5. Numbers that do not match at first glance</a></li>
-<li class="toc-h2"><a href="#what-this-case-proves">What this case proves</a></li></ol></nav>
+<div class="report-body" lang="ru">
+<p class="mono report-kicker">Case 02 · Evidence</p>
+<h1 id="ru-graphql">Лист доказательств — аудит GraphQL</h1>
+<dl class="report-meta mono"><div><dt>Target</dt><dd>DVGA</dd></div><div><dt>Date</dt><dd>2026-12-15</dd></div><div><dt>Languages</dt><dd>RU · EN</dd></div><div><dt>Contact</dt><dd>t.me/bessiliehh</dd></div></dl><ul class="stamps"><li class="stamp stamp--red">1 confirmed</li><li class="stamp stamp--dashed">8 heuristic</li></ul><p class="report-links"><a href="report.html">Report</a><a href="raw/gqlhunter.sarif">SARIF</a></p>
+<nav class="toc" aria-label="Contents"><p class="mono toc-title">Index</p><ol><li class="toc-h2"><a href="#ru-1">1. Интроспекция включена</a></li><li class="toc-h2"><a href="#ru-2">2. Список пользователей без аутентификации — подтверждено</a></li><li class="toc-h2"><a href="#ru-3">3. Метаданные публичных паст</a></li><li class="toc-h2"><a href="#ru-4-gqlhunter-8">4. Эвристики gqlhunter — 8, ни одна не подтверждена</a></li><li class="toc-h2"><a href="#ru-5">5. Цифры, которые расходятся на первый взгляд</a></li><li class="toc-h2"><a href="#ru-_1">Что доказывает этот кейс</a></li></ol></nav>
+
+<p>Цель: Damn Vulnerable GraphQL Application (DVGA), локальный экземпляр по адресу <code>http://127.0.0.1:5013/graphql</code>.
+DVGA намеренно уязвима. Этот лист показывает, как проверяются находки, а не то, что была атакована продакшен-система.</p>
+<h2 id="ru-1">1. Интроспекция включена<a class="anchor" href="#ru-1" aria-label="Link to section">#</a></h2>
+<p>Запрос:</p>
+<pre><code class="language-graphql">{ __schema { queryType { name } mutationType { name } } }
+</code></pre>
+<p>Ответ:</p>
+<pre><code class="language-json">{&quot;data&quot;:{&quot;__schema&quot;:{&quot;queryType&quot;:{&quot;name&quot;:&quot;Query&quot;},&quot;mutationType&quot;:{&quot;name&quot;:&quot;Mutations&quot;}}}}
+</code></pre>
+<p>Почему это важно: вся схема читается без аутентификации. Имена полей, аргументы и мутации достаются бесплатно.</p>
+<h2 id="ru-2">2. Список пользователей без аутентификации — подтверждено<a class="anchor" href="#ru-2" aria-label="Link to section">#</a></h2>
+<p>Запрос:</p>
+<pre><code class="language-graphql">{ users { username } }
+</code></pre>
+<p>Ответ:</p>
+<pre><code class="language-json">{&quot;data&quot;:{&quot;users&quot;:[{&quot;username&quot;:&quot;admin&quot;},{&quot;username&quot;:&quot;operator&quot;}]}}
+</code></pre>
+<p>Заголовок <code>Authorization</code> не отправлялся. Это проблема контроля доступа, а не эвристика.</p>
+<h2 id="ru-3">3. Метаданные публичных паст<a class="anchor" href="#ru-3" aria-label="Link to section">#</a></h2>
+<p><code>{ pastes(public: true) { id title } }</code> вернул 10 паст без аутентификации. Проблема это или нет зависит от продукта: публичные пасты могут быть задуманы. Считаю информационным, пока не проверены правила владения.</p>
+<h2 id="ru-4-gqlhunter-8">4. Эвристики gqlhunter — 8, ни одна не подтверждена<a class="anchor" href="#ru-4-gqlhunter-8" aria-label="Link to section">#</a></h2>
+<p>Инструмент выдал 8 риск-находок: 2 критических IDOR-кандидата по аргументу <code>id</code>, 4 средних и 2 информационных. Это эвристики по именам вокруг <code>paste(id:)</code>, <code>deletePaste(id:)</code> и похожих. Это лиды. Для подтверждения IDOR нужны два пользователя и два токена, затем запрос к объекту B с токеном A.</p>
+<h2 id="ru-5">5. Цифры, которые расходятся на первый взгляд<a class="anchor" href="#ru-5" aria-label="Link to section">#</a></h2>
+<ul>
+<li>gqlhunter: 21 тип. Живая интроспекция: 29. Разница — 8 служебных типов <code>__</code> (<code>__Schema</code>, <code>__Type</code>, <code>__Field</code>, <code>__InputValue</code>, <code>__EnumValue</code>, <code>__Directive</code>, <code>__TypeKind</code>, <code>__DirectiveLocation</code>). Оба числа верны для разных вопросов.</li>
+<li>В отчёте gqlhunter тип мутации указан <code>Mutation</code>, живая схема отдаёт <code>Mutations</code>. Стоит проверить в парсере схемы инструмента.</li>
+</ul>
+<h2 id="ru-_1">Что доказывает этот кейс<a class="anchor" href="#ru-_1" aria-label="Link to section">#</a></h2>
+<ul>
+<li>Я умею запускать GraphQL-разведку и риск-анализ.</li>
+<li>Я проверяю лиды руками, а не переписываю сканер.</li>
+<li>Я отделяю «подтверждено» от «эвристика» и явно это указываю.</li>
+</ul>
+</div>
+<div class="report-body" lang="en">
+<p class="mono report-kicker">Case 02 · Evidence</p>
+<h1 id="en-evidence-sheet-graphql-review">Evidence sheet — GraphQL Review</h1>
+<dl class="report-meta mono"><div><dt>Target</dt><dd>DVGA</dd></div><div><dt>Date</dt><dd>2026-12-15</dd></div><div><dt>Languages</dt><dd>RU · EN</dd></div><div><dt>Contact</dt><dd>t.me/bessiliehh</dd></div></dl><ul class="stamps"><li class="stamp stamp--red">1 confirmed</li><li class="stamp stamp--dashed">8 heuristic</li></ul><p class="report-links"><a href="report.html">Report</a><a href="raw/gqlhunter.sarif">SARIF</a></p>
+<nav class="toc" aria-label="Contents"><p class="mono toc-title">Index</p><ol><li class="toc-h2"><a href="#en-1-introspection-is-enabled">1. Introspection is enabled</a></li><li class="toc-h2"><a href="#en-2-unauthenticated-user-listing-confirmed">2. Unauthenticated user listing — confirmed</a></li><li class="toc-h2"><a href="#en-3-public-paste-metadata">3. Public paste metadata</a></li><li class="toc-h2"><a href="#en-4-gqlhunter-heuristic-findings-8-none-confirmed">4. gqlhunter heuristic findings — 8, none confirmed</a></li><li class="toc-h2"><a href="#en-5-numbers-that-do-not-match-at-first-glance">5. Numbers that do not match at first glance</a></li><li class="toc-h2"><a href="#en-what-this-case-proves">What this case proves</a></li></ol></nav>
 
 <p>Target: Damn Vulnerable GraphQL Application (DVGA), local instance at <code>http://127.0.0.1:5013/graphql</code>.
 DVGA is deliberately vulnerable. This sheet shows how findings are verified, not that a production system was attacked.</p>
-<h2 id="1-introspection-is-enabled">1. Introspection is enabled<a class="anchor" href="#1-introspection-is-enabled" aria-label="Link to section">#</a></h2>
+<h2 id="en-1-introspection-is-enabled">1. Introspection is enabled<a class="anchor" href="#en-1-introspection-is-enabled" aria-label="Link to section">#</a></h2>
 <p>Request:</p>
 <pre><code class="language-graphql">{ __schema { queryType { name } mutationType { name } } }
 </code></pre>
@@ -64,7 +96,7 @@ DVGA is deliberately vulnerable. This sheet shows how findings are verified, not
 <pre><code class="language-json">{&quot;data&quot;:{&quot;__schema&quot;:{&quot;queryType&quot;:{&quot;name&quot;:&quot;Query&quot;},&quot;mutationType&quot;:{&quot;name&quot;:&quot;Mutations&quot;}}}}
 </code></pre>
 <p>Why it matters: the whole schema is readable without authentication. Field names, arguments and mutations come for free.</p>
-<h2 id="2-unauthenticated-user-listing-confirmed">2. Unauthenticated user listing — confirmed<a class="anchor" href="#2-unauthenticated-user-listing-confirmed" aria-label="Link to section">#</a></h2>
+<h2 id="en-2-unauthenticated-user-listing-confirmed">2. Unauthenticated user listing — confirmed<a class="anchor" href="#en-2-unauthenticated-user-listing-confirmed" aria-label="Link to section">#</a></h2>
 <p>Request:</p>
 <pre><code class="language-graphql">{ users { username } }
 </code></pre>
@@ -72,21 +104,22 @@ DVGA is deliberately vulnerable. This sheet shows how findings are verified, not
 <pre><code class="language-json">{&quot;data&quot;:{&quot;users&quot;:[{&quot;username&quot;:&quot;admin&quot;},{&quot;username&quot;:&quot;operator&quot;}]}}
 </code></pre>
 <p>No <code>Authorization</code> header was sent. This is an access-control issue, not a heuristic.</p>
-<h2 id="3-public-paste-metadata">3. Public paste metadata<a class="anchor" href="#3-public-paste-metadata" aria-label="Link to section">#</a></h2>
+<h2 id="en-3-public-paste-metadata">3. Public paste metadata<a class="anchor" href="#en-3-public-paste-metadata" aria-label="Link to section">#</a></h2>
 <p><code>{ pastes(public: true) { id title } }</code> returned 10 pastes without authentication. Whether this is a problem depends on the product: public pastes may be intended. Treated as informational until ownership rules are checked.</p>
-<h2 id="4-gqlhunter-heuristic-findings-8-none-confirmed">4. gqlhunter heuristic findings — 8, none confirmed<a class="anchor" href="#4-gqlhunter-heuristic-findings-8-none-confirmed" aria-label="Link to section">#</a></h2>
+<h2 id="en-4-gqlhunter-heuristic-findings-8-none-confirmed">4. gqlhunter heuristic findings — 8, none confirmed<a class="anchor" href="#en-4-gqlhunter-heuristic-findings-8-none-confirmed" aria-label="Link to section">#</a></h2>
 <p>The tool reported 8 risk findings: 2 critical IDOR candidates on <code>id</code> arguments, 4 medium and 2 info. These are name-based heuristics around <code>paste(id:)</code>, <code>deletePaste(id:)</code> and similar. They are leads. To confirm IDOR you need two users and two tokens, then request B's object with A's token.</p>
-<h2 id="5-numbers-that-do-not-match-at-first-glance">5. Numbers that do not match at first glance<a class="anchor" href="#5-numbers-that-do-not-match-at-first-glance" aria-label="Link to section">#</a></h2>
+<h2 id="en-5-numbers-that-do-not-match-at-first-glance">5. Numbers that do not match at first glance<a class="anchor" href="#en-5-numbers-that-do-not-match-at-first-glance" aria-label="Link to section">#</a></h2>
 <ul>
 <li>gqlhunter: 21 types. Live introspection: 29. The difference is 8 <code>__</code> introspection types (<code>__Schema</code>, <code>__Type</code>, <code>__Field</code>, <code>__InputValue</code>, <code>__EnumValue</code>, <code>__Directive</code>, <code>__TypeKind</code>, <code>__DirectiveLocation</code>). Both numbers are correct for different questions.</li>
 <li>gqlhunter report says mutation type <code>Mutation</code>; the live schema says <code>Mutations</code>. Worth checking in the tool's schema parser.</li>
 </ul>
-<h2 id="what-this-case-proves">What this case proves<a class="anchor" href="#what-this-case-proves" aria-label="Link to section">#</a></h2>
+<h2 id="en-what-this-case-proves">What this case proves<a class="anchor" href="#en-what-this-case-proves" aria-label="Link to section">#</a></h2>
 <ul>
 <li>I can run GraphQL discovery and a risk pass.</li>
 <li>I verify leads manually instead of copying the scanner.</li>
 <li>I separate "confirmed" from "heuristic" and say which is which.</li>
 </ul>
+</div>
   <p class="report-back"><a href="../../index.html">← All cases</a></p>
 </main>
 <footer>
