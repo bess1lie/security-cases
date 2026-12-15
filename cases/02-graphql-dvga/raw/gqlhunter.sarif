@@ -1,0 +1,677 @@
+{
+  "$schema": "https://raw.githubusercontent.com/oasis-tcs/sarif-spec/master/Schemata/sarif-schema-2.1.0.json",
+  "version": "2.1.0",
+  "runs": [
+    {
+      "tool": {
+        "driver": {
+          "name": "gqlhunter",
+          "version": "0.3.0",
+          "informationUri": "https://github.com/bess1lie/gqlhunter",
+          "rules": [
+            {
+              "id": "mutation/createPaste",
+              "name": "mutation/createPaste",
+              "shortDescription": {
+                "text": "mutation.createPaste: field_name_heuristic"
+              },
+              "properties": {
+                "severity": "medium",
+                "category": "field_name_heuristic",
+                "operation_type": "mutation",
+                "operation_name": "createPaste"
+              }
+            },
+            {
+              "id": "mutation/createUser",
+              "name": "mutation/createUser",
+              "shortDescription": {
+                "text": "mutation.createUser: field_name_heuristic"
+              },
+              "properties": {
+                "severity": "medium",
+                "category": "field_name_heuristic",
+                "operation_type": "mutation",
+                "operation_name": "createUser"
+              }
+            },
+            {
+              "id": "mutation/deletePaste",
+              "name": "mutation/deletePaste",
+              "shortDescription": {
+                "text": "mutation.deletePaste: field_name_heuristic \u2014 IDOR candidate args: id"
+              },
+              "properties": {
+                "severity": "critical",
+                "category": "field_name_heuristic",
+                "operation_type": "mutation",
+                "operation_name": "deletePaste"
+              }
+            },
+            {
+              "id": "mutation/editPaste",
+              "name": "mutation/editPaste",
+              "shortDescription": {
+                "text": "mutation.editPaste: field_name_heuristic \u2014 IDOR candidate args: id"
+              },
+              "properties": {
+                "severity": "medium",
+                "category": "field_name_heuristic",
+                "operation_type": "mutation",
+                "operation_name": "editPaste"
+              }
+            },
+            {
+              "id": "mutation/importPaste",
+              "name": "mutation/importPaste",
+              "shortDescription": {
+                "text": "mutation.importPaste: field_name_heuristic"
+              },
+              "properties": {
+                "severity": "info",
+                "category": "field_name_heuristic",
+                "operation_type": "mutation",
+                "operation_name": "importPaste"
+              }
+            },
+            {
+              "id": "mutation/login",
+              "name": "mutation/login",
+              "shortDescription": {
+                "text": "mutation.login: field_name_heuristic"
+              },
+              "properties": {
+                "severity": "info",
+                "category": "field_name_heuristic",
+                "operation_type": "mutation",
+                "operation_name": "login"
+              }
+            },
+            {
+              "id": "mutation/uploadPaste",
+              "name": "mutation/uploadPaste",
+              "shortDescription": {
+                "text": "mutation.uploadPaste: field_name_heuristic"
+              },
+              "properties": {
+                "severity": "medium",
+                "category": "field_name_heuristic",
+                "operation_type": "mutation",
+                "operation_name": "uploadPaste"
+              }
+            },
+            {
+              "id": "query/deleteAllPastes",
+              "name": "query/deleteAllPastes",
+              "shortDescription": {
+                "text": "query.deleteAllPastes: field_name_heuristic"
+              },
+              "properties": {
+                "severity": "critical",
+                "category": "field_name_heuristic",
+                "operation_type": "query",
+                "operation_name": "deleteAllPastes"
+              }
+            },
+            {
+              "id": "query/audits",
+              "name": "query/audits",
+              "shortDescription": {
+                "text": "query.audits"
+              },
+              "properties": {
+                "operation_type": "query",
+                "operation_name": "audits"
+              }
+            },
+            {
+              "id": "query/me",
+              "name": "query/me",
+              "shortDescription": {
+                "text": "query.me"
+              },
+              "properties": {
+                "operation_type": "query",
+                "operation_name": "me"
+              }
+            },
+            {
+              "id": "query/paste",
+              "name": "query/paste",
+              "shortDescription": {
+                "text": "query.paste"
+              },
+              "properties": {
+                "operation_type": "query",
+                "operation_name": "paste"
+              }
+            },
+            {
+              "id": "query/pastes",
+              "name": "query/pastes",
+              "shortDescription": {
+                "text": "query.pastes"
+              },
+              "properties": {
+                "operation_type": "query",
+                "operation_name": "pastes"
+              }
+            },
+            {
+              "id": "query/readAndBurn",
+              "name": "query/readAndBurn",
+              "shortDescription": {
+                "text": "query.readAndBurn"
+              },
+              "properties": {
+                "operation_type": "query",
+                "operation_name": "readAndBurn"
+              }
+            },
+            {
+              "id": "query/search",
+              "name": "query/search",
+              "shortDescription": {
+                "text": "query.search"
+              },
+              "properties": {
+                "operation_type": "query",
+                "operation_name": "search"
+              }
+            },
+            {
+              "id": "query/systemDebug",
+              "name": "query/systemDebug",
+              "shortDescription": {
+                "text": "query.systemDebug"
+              },
+              "properties": {
+                "operation_type": "query",
+                "operation_name": "systemDebug"
+              }
+            },
+            {
+              "id": "query/systemDiagnostics",
+              "name": "query/systemDiagnostics",
+              "shortDescription": {
+                "text": "query.systemDiagnostics"
+              },
+              "properties": {
+                "operation_type": "query",
+                "operation_name": "systemDiagnostics"
+              }
+            },
+            {
+              "id": "query/systemHealth",
+              "name": "query/systemHealth",
+              "shortDescription": {
+                "text": "query.systemHealth"
+              },
+              "properties": {
+                "operation_type": "query",
+                "operation_name": "systemHealth"
+              }
+            },
+            {
+              "id": "query/systemUpdate",
+              "name": "query/systemUpdate",
+              "shortDescription": {
+                "text": "query.systemUpdate"
+              },
+              "properties": {
+                "operation_type": "query",
+                "operation_name": "systemUpdate"
+              }
+            },
+            {
+              "id": "query/users",
+              "name": "query/users",
+              "shortDescription": {
+                "text": "query.users"
+              },
+              "properties": {
+                "operation_type": "query",
+                "operation_name": "users"
+              }
+            },
+            {
+              "id": "subscription/paste",
+              "name": "subscription/paste",
+              "shortDescription": {
+                "text": "subscription.paste"
+              },
+              "properties": {
+                "operation_type": "subscription",
+                "operation_name": "paste"
+              }
+            }
+          ]
+        }
+      },
+      "results": [
+        {
+          "ruleId": "mutation/createPaste",
+          "level": "warning",
+          "message": {
+            "text": "mutation.createPaste: field_name_heuristic"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "http://127.0.0.1:5013/graphql"
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "medium",
+            "category": "field_name_heuristic",
+            "operation_type": "mutation",
+            "operation_name": "createPaste"
+          }
+        },
+        {
+          "ruleId": "mutation/createUser",
+          "level": "warning",
+          "message": {
+            "text": "mutation.createUser: field_name_heuristic"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "http://127.0.0.1:5013/graphql"
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "medium",
+            "category": "field_name_heuristic",
+            "operation_type": "mutation",
+            "operation_name": "createUser"
+          }
+        },
+        {
+          "ruleId": "mutation/deletePaste",
+          "level": "error",
+          "message": {
+            "text": "mutation.deletePaste: field_name_heuristic \u2014 IDOR candidate args: id"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "http://127.0.0.1:5013/graphql"
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "critical",
+            "category": "field_name_heuristic",
+            "operation_type": "mutation",
+            "operation_name": "deletePaste"
+          }
+        },
+        {
+          "ruleId": "mutation/editPaste",
+          "level": "warning",
+          "message": {
+            "text": "mutation.editPaste: field_name_heuristic \u2014 IDOR candidate args: id"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "http://127.0.0.1:5013/graphql"
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "medium",
+            "category": "field_name_heuristic",
+            "operation_type": "mutation",
+            "operation_name": "editPaste"
+          }
+        },
+        {
+          "ruleId": "mutation/importPaste",
+          "level": "note",
+          "message": {
+            "text": "mutation.importPaste: field_name_heuristic"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "http://127.0.0.1:5013/graphql"
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "info",
+            "category": "field_name_heuristic",
+            "operation_type": "mutation",
+            "operation_name": "importPaste"
+          }
+        },
+        {
+          "ruleId": "mutation/login",
+          "level": "note",
+          "message": {
+            "text": "mutation.login: field_name_heuristic"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "http://127.0.0.1:5013/graphql"
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "info",
+            "category": "field_name_heuristic",
+            "operation_type": "mutation",
+            "operation_name": "login"
+          }
+        },
+        {
+          "ruleId": "mutation/uploadPaste",
+          "level": "warning",
+          "message": {
+            "text": "mutation.uploadPaste: field_name_heuristic"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "http://127.0.0.1:5013/graphql"
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "medium",
+            "category": "field_name_heuristic",
+            "operation_type": "mutation",
+            "operation_name": "uploadPaste"
+          }
+        },
+        {
+          "ruleId": "query/deleteAllPastes",
+          "level": "error",
+          "message": {
+            "text": "query.deleteAllPastes: field_name_heuristic"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "http://127.0.0.1:5013/graphql"
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "critical",
+            "category": "field_name_heuristic",
+            "operation_type": "query",
+            "operation_name": "deleteAllPastes"
+          }
+        },
+        {
+          "ruleId": "query/audits",
+          "level": "note",
+          "message": {
+            "text": "query.audits"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "http://127.0.0.1:5013/graphql"
+                }
+              }
+            }
+          ],
+          "properties": {
+            "operation_type": "query",
+            "operation_name": "audits"
+          }
+        },
+        {
+          "ruleId": "query/me",
+          "level": "note",
+          "message": {
+            "text": "query.me"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "http://127.0.0.1:5013/graphql"
+                }
+              }
+            }
+          ],
+          "properties": {
+            "operation_type": "query",
+            "operation_name": "me"
+          }
+        },
+        {
+          "ruleId": "query/paste",
+          "level": "note",
+          "message": {
+            "text": "query.paste"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "http://127.0.0.1:5013/graphql"
+                }
+              }
+            }
+          ],
+          "properties": {
+            "operation_type": "query",
+            "operation_name": "paste"
+          }
+        },
+        {
+          "ruleId": "query/pastes",
+          "level": "note",
+          "message": {
+            "text": "query.pastes"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "http://127.0.0.1:5013/graphql"
+                }
+              }
+            }
+          ],
+          "properties": {
+            "operation_type": "query",
+            "operation_name": "pastes"
+          }
+        },
+        {
+          "ruleId": "query/readAndBurn",
+          "level": "note",
+          "message": {
+            "text": "query.readAndBurn"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "http://127.0.0.1:5013/graphql"
+                }
+              }
+            }
+          ],
+          "properties": {
+            "operation_type": "query",
+            "operation_name": "readAndBurn"
+          }
+        },
+        {
+          "ruleId": "query/search",
+          "level": "note",
+          "message": {
+            "text": "query.search"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "http://127.0.0.1:5013/graphql"
+                }
+              }
+            }
+          ],
+          "properties": {
+            "operation_type": "query",
+            "operation_name": "search"
+          }
+        },
+        {
+          "ruleId": "query/systemDebug",
+          "level": "note",
+          "message": {
+            "text": "query.systemDebug"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "http://127.0.0.1:5013/graphql"
+                }
+              }
+            }
+          ],
+          "properties": {
+            "operation_type": "query",
+            "operation_name": "systemDebug"
+          }
+        },
+        {
+          "ruleId": "query/systemDiagnostics",
+          "level": "note",
+          "message": {
+            "text": "query.systemDiagnostics"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "http://127.0.0.1:5013/graphql"
+                }
+              }
+            }
+          ],
+          "properties": {
+            "operation_type": "query",
+            "operation_name": "systemDiagnostics"
+          }
+        },
+        {
+          "ruleId": "query/systemHealth",
+          "level": "note",
+          "message": {
+            "text": "query.systemHealth"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "http://127.0.0.1:5013/graphql"
+                }
+              }
+            }
+          ],
+          "properties": {
+            "operation_type": "query",
+            "operation_name": "systemHealth"
+          }
+        },
+        {
+          "ruleId": "query/systemUpdate",
+          "level": "note",
+          "message": {
+            "text": "query.systemUpdate"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "http://127.0.0.1:5013/graphql"
+                }
+              }
+            }
+          ],
+          "properties": {
+            "operation_type": "query",
+            "operation_name": "systemUpdate"
+          }
+        },
+        {
+          "ruleId": "query/users",
+          "level": "note",
+          "message": {
+            "text": "query.users"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "http://127.0.0.1:5013/graphql"
+                }
+              }
+            }
+          ],
+          "properties": {
+            "operation_type": "query",
+            "operation_name": "users"
+          }
+        },
+        {
+          "ruleId": "subscription/paste",
+          "level": "note",
+          "message": {
+            "text": "subscription.paste"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "http://127.0.0.1:5013/graphql"
+                }
+              }
+            }
+          ],
+          "properties": {
+            "operation_type": "subscription",
+            "operation_name": "paste"
+          }
+        }
+      ],
+      "invocations": [
+        {
+          "executionSuccessful": true,
+          "startTime": "2026-12-15T17:29:26.135716+00:00"
+        }
+      ]
+    }
+  ]
+}

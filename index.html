@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Security cases · bess1lie</title>
+<meta name="description" content="Public security case studies: scope, evidence, triage and fixes.">
+<style>
+:root{--bg:#0b0e14;--panel:#11161f;--line:#1f2734;--text:#e6edf3;--muted:#8b98a9;--ok:#7ee787;--warn:#f0b429;--accent:#79c0ff}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--text);font:16px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{max-width:920px;margin:0 auto;padding:0 24px}
+header{padding:28px 0;border-bottom:1px solid var(--line)}
+.brand{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.95rem}
+.brand .slash{color:var(--muted)}
+.brand .dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--ok);margin-right:8px}
+main{padding:56px 0 24px}
+h1{font-size:clamp(1.7rem,4vw,2.5rem);line-height:1.15;margin:0 0 12px;letter-spacing:-.02em}
+.lede{color:var(--muted);max-width:60ch;margin:0 0 8px}
+.note{color:var(--muted);font-size:.9rem;border-left:2px solid var(--warn);padding-left:12px;margin:24px 0 40px}
+.case{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:24px;margin:0 0 20px}
+.case-head{display:flex;gap:12px;align-items:baseline;justify-content:space-between;flex-wrap:wrap}
+.kicker{font-family:ui-monospace,monospace;font-size:.75rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.case h2{font-size:1.25rem;margin:6px 0 8px}
+.case p{color:var(--muted);margin:0 0 16px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px}
+.chip{font-family:ui-monospace,monospace;font-size:.75rem;border:1px solid var(--line);border-radius:999px;padding:3px 10px;color:var(--muted)}
+.chip.ok{color:var(--ok);border-color:#1d3326}
+.chip.warn{color:var(--warn);border-color:#3a3018}
+.links{display:flex;gap:16px;flex-wrap:wrap;font-size:.9rem}
+footer{border-top:1px solid var(--line);padding:24px 0 40px;color:var(--muted);font-size:.85rem}
+@media(max-width:600px){.case{padding:18px}main{padding:36px 0 16px}}
+</style>
+</head>
+<body>
+<header><div class="wrap"><div class="brand"><span class="dot"></span>bess1lie <span class="slash">/</span> security-cases</div></div></header>
+<main class="wrap">
+  <h1>Security case studies, in public.</h1>
+  <p class="lede">Scope, evidence, triage and fixes. Each case ships with the raw tool output so the conclusions can be checked, not just trusted.</p>
+  <p class="note">All targets are deliberately vulnerable labs or my own systems. No client data, no unauthorized testing.</p>
+
+  <article class="case">
+    <div class="case-head"><span class="kicker">Case 01 · API</span><span class="kicker">2026-12-15</span></div>
+    <h2>API Security Review: apihunter lab</h2>
+    <p>Manual triage of a scanner run: 15 raw findings, 8 issues, 4 confirmed. Missing authentication, CORS misconfiguration, debug leak. BOLA and SQL injection were not confirmed.</p>
+    <div class="chips"><span class="chip ok">4 confirmed</span><span class="chip warn">2 need context</span><span class="chip">15 raw</span><span class="chip">SARIF + HTML + MD</span></div>
+    <div class="links"><a href="cases/01-api-security-review/sample-report.md">Read the report</a><a href="cases/01-api-security-review/raw/report.md">Raw tool output</a><a href="cases/01-api-security-review/raw/evidence.txt">Evidence</a></div>
+  </article>
+
+  <article class="case">
+    <div class="case-head"><span class="kicker">Case 02 · GraphQL</span><span class="kicker">2026-12-15</span></div>
+    <h2>GraphQL Review: DVGA</h2>
+    <p>Schema discovery and risk classification against Damn Vulnerable GraphQL Application. Introspection was enabled and the scanner stored 21 types, 12 queries and 7 mutations.</p>
+    <div class="chips"><span class="chip warn">Introspection enabled</span><span class="chip">8 risk findings</span><span class="chip">21 types</span><span class="chip">SARIF</span></div>
+    <div class="links"><a href="cases/02-graphql-dvga/report.md">Read the report</a><a href="cases/02-graphql-dvga/raw/gqlhunter.sarif">SARIF</a></div>
+  </article>
+</main>
+<footer><div class="wrap">bess1lie · Almaty, Kazakhstan · <a href="https://t.me/bessiliehh">Telegram</a> · <a href="https://github.com/bess1lie">GitHub</a></div></footer>
+</body>
+</html>

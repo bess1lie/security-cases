@@ -1,0 +1,81 @@
+## 1. Unauthenticated access to /api/admin
+HTTP/1.0 200 OK
+Server: BaseHTTP/0.6 Python/3.14.10
+Date: Tue, 15 Dec 2026 17:10:53 GMT
+Content-Type: application/json
+Access-Control-Allow-Origin: *
+Access-Control-Allow-Credentials: true
+Access-Control-Allow-Methods: GET, POST, OPTIONS
+Access-Control-Allow-Headers: Content-Type, Authorization, Origin
+Server: lab-nginx/1.18
+
+{"admin": true, "users": ["alice","bob"]}
+## 2. Unauthenticated access to /api/users/2 (another user's data)
+HTTP/1.0 200 OK
+Server: BaseHTTP/0.6 Python/3.14.10
+Date: Tue, 15 Dec 2026 17:10:53 GMT
+Content-Type: application/json
+Access-Control-Allow-Origin: *
+Access-Control-Allow-Credentials: true
+Access-Control-Allow-Methods: GET, POST, OPTIONS
+Access-Control-Allow-Headers: Content-Type, Authorization, Origin
+Server: lab-nginx/1.18
+
+{"id": 2, "name": "bob", "email": "bob@lab.local", "role": "admin", "extra": "sensitive"}
+## 3. Debug endpoint info leak
+HTTP/1.0 200 OK
+Server: BaseHTTP/0.6 Python/3.14.10
+Date: Tue, 15 Dec 2026 17:10:53 GMT
+Content-Type: application/json
+Access-Control-Allow-Origin: *
+Access-Control-Allow-Credentials: true
+Access-Control-Allow-Methods: GET, POST, OPTIONS
+Access-Control-Allow-Headers: Content-Type, Authorization, Origin
+Server: lab-nginx/1.18
+
+Traceback (most recent call last):
+  File "/var/www/lab/app.py", line 42, in do_GET
+Internal debug mode enabled
+
+## 4. CORS with attacker Origin
+HTTP/1.0 200 OK
+Server: BaseHTTP/0.6 Python/3.14.10
+Date: Tue, 15 Dec 2026 17:10:53 GMT
+Content-Type: application/json
+Access-Control-Allow-Origin: *
+Access-Control-Allow-Credentials: true
+Access-Control-Allow-Methods: GET, POST, OPTIONS
+Access-Control-Allow-Headers: Content-Type, Authorization, Origin
+Server: lab-nginx/1.18
+
+{"admin": true, "users": ["alice","bob"]}
+## 5. Injection probe (q=')
+HTTP/1.0 500 Internal Server Error
+Server: BaseHTTP/0.6 Python/3.14.10
+Date: Tue, 15 Dec 2026 17:10:53 GMT
+Content-Type: application/json
+Access-Control-Allow-Origin: *
+Access-Control-Allow-Credentials: true
+Access-Control-Allow-Methods: GET, POST, OPTIONS
+Access-Control-Allow-Headers: Content-Type, Authorization, Origin
+Server: lab-nginx/1.18
+
+SQLSTATE[42000]: Syntax error or access violation: 1064 SQL syntax error near '''
+## 6. Rate limiting on /api/login (5 requests)
+attempt 1: 200
+attempt 2: 200
+attempt 3: 200
+attempt 4: 200
+attempt 5: 200
+
+## 7. Response headers
+HTTP/1.0 200 OK
+Server: BaseHTTP/0.6 Python/3.14.10
+Date: Tue, 15 Dec 2026 17:10:53 GMT
+Content-Type: application/json
+Access-Control-Allow-Origin: *
+Access-Control-Allow-Credentials: true
+Access-Control-Allow-Methods: GET, POST, OPTIONS
+Access-Control-Allow-Headers: Content-Type, Authorization, Origin
+Server: lab-nginx/1.18
+

@@ -1,0 +1,438 @@
+{
+  "$schema": "https://json.schemastore.org/sarif-2.1.0.json",
+  "version": "2.1.0",
+  "runs": [
+    {
+      "tool": {
+        "driver": {
+          "name": "apihunter",
+          "version": "1.2.1",
+          "informationUri": "https://github.com/bess1lie/apihunter",
+          "rules": [
+            {
+              "id": "AP-AUTH",
+              "name": "auth",
+              "shortDescription": {
+                "text": "Endpoint accessible without authentication"
+              },
+              "fullDescription": {
+                "text": "Ensure endpoint enforces authentication and returns 401/403 for anonymous."
+              },
+              "help": {
+                "text": "Ensure endpoint enforces authentication and returns 401/403 for anonymous."
+              }
+            },
+            {
+              "id": "AP-CORS",
+              "name": "cors",
+              "shortDescription": {
+                "text": "CORS wildcard with credentials"
+              },
+              "fullDescription": {
+                "text": "Do not use wildcard with credentials."
+              },
+              "help": {
+                "text": "Do not use wildcard with credentials."
+              }
+            },
+            {
+              "id": "AP-SPEC_SECURITY",
+              "name": "spec_security",
+              "shortDescription": {
+                "text": "Insecure server URL (http)"
+              },
+              "fullDescription": {
+                "text": "Use https:// and set Strict-Transport-Security."
+              },
+              "help": {
+                "text": "Use https:// and set Strict-Transport-Security."
+              }
+            },
+            {
+              "id": "AP-INFO_LEAK",
+              "name": "info_leak",
+              "shortDescription": {
+                "text": "Potential debug/admin endpoint exposed"
+              },
+              "fullDescription": {
+                "text": "Remove debug endpoints from production spec or protect with auth."
+              },
+              "help": {
+                "text": "Remove debug endpoints from production spec or protect with auth."
+              }
+            },
+            {
+              "id": "AP-IDOR",
+              "name": "idor",
+              "shortDescription": {
+                "text": "Possible BOLA/IDOR (heuristic)"
+              },
+              "fullDescription": {
+                "text": "Verify authorization on object access; test with two users' tokens."
+              },
+              "help": {
+                "text": "Verify authorization on object access; test with two users' tokens."
+              }
+            },
+            {
+              "id": "AP-INJECTION",
+              "name": "injection",
+              "shortDescription": {
+                "text": "Possible SQL error in response (heuristic)"
+              },
+              "fullDescription": {
+                "text": "Use parameterized queries; sanitize inputs."
+              },
+              "help": {
+                "text": "Use parameterized queries; sanitize inputs."
+              }
+            },
+            {
+              "id": "AP-RATE_LIMIT",
+              "name": "rate_limit",
+              "shortDescription": {
+                "text": "No rate limiting observed (heuristic)"
+              },
+              "fullDescription": {
+                "text": "Enable rate limiting (429 with Retry-After)."
+              },
+              "help": {
+                "text": "Enable rate limiting (429 with Retry-After)."
+              }
+            },
+            {
+              "id": "AP-HEADERS",
+              "name": "headers",
+              "shortDescription": {
+                "text": "Missing X-Content-Type-Options"
+              },
+              "fullDescription": {
+                "text": "Add X-Content-Type-Options: nosniff"
+              },
+              "help": {
+                "text": "Add X-Content-Type-Options: nosniff"
+              }
+            }
+          ]
+        }
+      },
+      "results": [
+        {
+          "ruleId": "AP-AUTH",
+          "message": {
+            "text": "[GET /api/users/{id}] Endpoint accessible without authentication: Endpoint /api/users/{id} (GET) returned 200 without credentials (spec says auth required) \u2014 possible auth bypass, verify manually."
+          },
+          "level": "error",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "/api/users/{id}"
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "high",
+            "confidence": "medium",
+            "check_type": "auth"
+          }
+        },
+        {
+          "ruleId": "AP-AUTH",
+          "message": {
+            "text": "[GET /api/admin] Endpoint accessible without authentication: Endpoint /api/admin (GET) returned 200 without credentials (spec says auth required) \u2014 possible auth bypass, verify manually."
+          },
+          "level": "error",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "/api/admin"
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "high",
+            "confidence": "medium",
+            "check_type": "auth"
+          }
+        },
+        {
+          "ruleId": "AP-AUTH",
+          "message": {
+            "text": "[GET /api/protected] Endpoint accessible without authentication: Endpoint /api/protected (GET) returned 200 without credentials (spec says auth required) \u2014 possible auth bypass, verify manually."
+          },
+          "level": "error",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "/api/protected"
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "high",
+            "confidence": "medium",
+            "check_type": "auth"
+          }
+        },
+        {
+          "ruleId": "AP-CORS",
+          "message": {
+            "text": "[GET /api/users/{id}] CORS wildcard with credentials: Endpoint /api/users/{id} sends ACAO: * and ACAC: true."
+          },
+          "level": "error",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "/api/users/{id}"
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "high",
+            "confidence": "high",
+            "check_type": "cors"
+          }
+        },
+        {
+          "ruleId": "AP-CORS",
+          "message": {
+            "text": "[GET /api/admin] CORS wildcard with credentials: Endpoint /api/admin sends ACAO: * and ACAC: true."
+          },
+          "level": "error",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "/api/admin"
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "high",
+            "confidence": "high",
+            "check_type": "cors"
+          }
+        },
+        {
+          "ruleId": "AP-CORS",
+          "message": {
+            "text": "[GET /api/debug] CORS wildcard with credentials: Endpoint /api/debug sends ACAO: * and ACAC: true."
+          },
+          "level": "error",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "/api/debug"
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "high",
+            "confidence": "high",
+            "check_type": "cors"
+          }
+        },
+        {
+          "ruleId": "AP-SPEC_SECURITY",
+          "message": {
+            "text": "Insecure server URL (http): Server URL 'http://127.0.0.1:8001' uses plain http \u2014 should be https with HSTS."
+          },
+          "level": "warning",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "api-scan://spec_security"
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "medium",
+            "confidence": "high",
+            "check_type": "spec_security"
+          }
+        },
+        {
+          "ruleId": "AP-INFO_LEAK",
+          "message": {
+            "text": "[GET /api/admin] Potential debug/admin endpoint exposed: Endpoint /api/admin looks like a debug/admin path exposed in spec."
+          },
+          "level": "warning",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "/api/admin"
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "medium",
+            "confidence": "medium",
+            "check_type": "info_leak"
+          }
+        },
+        {
+          "ruleId": "AP-INFO_LEAK",
+          "message": {
+            "text": "[GET /api/debug] Potential debug/admin endpoint exposed: Endpoint /api/debug looks like a debug/admin path exposed in spec."
+          },
+          "level": "warning",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "/api/debug"
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "medium",
+            "confidence": "medium",
+            "check_type": "info_leak"
+          }
+        },
+        {
+          "ruleId": "AP-IDOR",
+          "message": {
+            "text": "[GET /api/users/{id}] Possible BOLA/IDOR (heuristic): Endpoint /api/users/{id} returned 200 for both id=1 (54B) and id=2 (89B) without ownership context \u2014 manual verification needed."
+          },
+          "level": "warning",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "/api/users/{id}"
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "medium",
+            "confidence": "low",
+            "check_type": "idor"
+          }
+        },
+        {
+          "ruleId": "AP-INJECTION",
+          "message": {
+            "text": "[GET /api/users/{id}] Possible SQL error in response (heuristic): Endpoint /api/users/{id} probe with ' returned 500 with SQL fragment."
+          },
+          "level": "warning",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "/api/users/{id}"
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "medium",
+            "confidence": "low",
+            "check_type": "injection"
+          }
+        },
+        {
+          "ruleId": "AP-RATE_LIMIT",
+          "message": {
+            "text": "[GET /api/users/{id}] No rate limiting observed (heuristic): Endpoint /api/users/{id} allowed 5 rapid requests without 429."
+          },
+          "level": "note",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "/api/users/{id}"
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "low",
+            "confidence": "low",
+            "check_type": "rate_limit"
+          }
+        },
+        {
+          "ruleId": "AP-HEADERS",
+          "message": {
+            "text": "[GET /api/users/{id}] Missing X-Content-Type-Options: Endpoint /api/users/{id} missing X-Content-Type-Options: nosniff."
+          },
+          "level": "note",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "/api/users/{id}"
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "low",
+            "confidence": "medium",
+            "check_type": "headers"
+          }
+        },
+        {
+          "ruleId": "AP-HEADERS",
+          "message": {
+            "text": "[GET /api/users/{id}] Missing X-Frame-Options / CSP frame-ancestors: Endpoint /api/users/{id} missing clickjacking protection."
+          },
+          "level": "note",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "/api/users/{id}"
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "low",
+            "confidence": "low",
+            "check_type": "headers"
+          }
+        },
+        {
+          "ruleId": "AP-HEADERS",
+          "message": {
+            "text": "[GET /api/users/{id}] Server header disclosure: Endpoint /api/users/{id} leaks Server: 'BaseHTTP/0.6 Python/3.14.10, lab-nginx/1.18' X-Powered-By: ''"
+          },
+          "level": "note",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "/api/users/{id}"
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "low",
+            "confidence": "high",
+            "check_type": "headers"
+          }
+        }
+      ]
+    }
+  ]
+}

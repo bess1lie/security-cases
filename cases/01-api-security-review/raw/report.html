@@ -1,0 +1,161 @@
+<html>
+<head><title>Security Findings Report</title><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'"></head>
+<body>
+<h1>Security Findings Report</h1>
+<h2>Summary</h2>
+<ul>
+<li><strong>Critical/High</strong>: 6</li>
+<li><strong>Medium</strong>: 5</li>
+<li><strong>Low/Info</strong>: 4</li>
+</ul>
+<h2>Findings</h2>
+<div>
+<h3>Endpoint accessible without authentication</h3>
+<ul><li><strong>Severity</strong>: High</li>
+<li><strong>Confidence</strong>: Medium</li>
+<li><strong>Check Type</strong>: auth</li>
+<li><strong>Endpoint</strong>: <code>GET /api/users/{id}</code></li>
+<li><strong>Detail</strong>: Endpoint /api/users/{id} (GET) returned 200 without credentials (spec says auth required) — possible auth bypass, verify manually.</li>
+<li><strong>Remediation</strong>: Ensure endpoint enforces authentication and returns 401/403 for anonymous.</li>
+</ul>
+</div>
+<div>
+<h3>Endpoint accessible without authentication</h3>
+<ul><li><strong>Severity</strong>: High</li>
+<li><strong>Confidence</strong>: Medium</li>
+<li><strong>Check Type</strong>: auth</li>
+<li><strong>Endpoint</strong>: <code>GET /api/admin</code></li>
+<li><strong>Detail</strong>: Endpoint /api/admin (GET) returned 200 without credentials (spec says auth required) — possible auth bypass, verify manually.</li>
+<li><strong>Remediation</strong>: Ensure endpoint enforces authentication and returns 401/403 for anonymous.</li>
+</ul>
+</div>
+<div>
+<h3>Endpoint accessible without authentication</h3>
+<ul><li><strong>Severity</strong>: High</li>
+<li><strong>Confidence</strong>: Medium</li>
+<li><strong>Check Type</strong>: auth</li>
+<li><strong>Endpoint</strong>: <code>GET /api/protected</code></li>
+<li><strong>Detail</strong>: Endpoint /api/protected (GET) returned 200 without credentials (spec says auth required) — possible auth bypass, verify manually.</li>
+<li><strong>Remediation</strong>: Ensure endpoint enforces authentication and returns 401/403 for anonymous.</li>
+</ul>
+</div>
+<div>
+<h3>CORS wildcard with credentials</h3>
+<ul><li><strong>Severity</strong>: High</li>
+<li><strong>Confidence</strong>: High</li>
+<li><strong>Check Type</strong>: cors</li>
+<li><strong>Endpoint</strong>: <code>GET /api/users/{id}</code></li>
+<li><strong>Detail</strong>: Endpoint /api/users/{id} sends ACAO: * and ACAC: true.</li>
+<li><strong>Remediation</strong>: Do not use wildcard with credentials.</li>
+</ul>
+</div>
+<div>
+<h3>CORS wildcard with credentials</h3>
+<ul><li><strong>Severity</strong>: High</li>
+<li><strong>Confidence</strong>: High</li>
+<li><strong>Check Type</strong>: cors</li>
+<li><strong>Endpoint</strong>: <code>GET /api/admin</code></li>
+<li><strong>Detail</strong>: Endpoint /api/admin sends ACAO: * and ACAC: true.</li>
+<li><strong>Remediation</strong>: Do not use wildcard with credentials.</li>
+</ul>
+</div>
+<div>
+<h3>CORS wildcard with credentials</h3>
+<ul><li><strong>Severity</strong>: High</li>
+<li><strong>Confidence</strong>: High</li>
+<li><strong>Check Type</strong>: cors</li>
+<li><strong>Endpoint</strong>: <code>GET /api/debug</code></li>
+<li><strong>Detail</strong>: Endpoint /api/debug sends ACAO: * and ACAC: true.</li>
+<li><strong>Remediation</strong>: Do not use wildcard with credentials.</li>
+</ul>
+</div>
+<div>
+<h3>Insecure server URL (http)</h3>
+<ul><li><strong>Severity</strong>: Medium</li>
+<li><strong>Confidence</strong>: High</li>
+<li><strong>Check Type</strong>: spec_security</li>
+<li><strong>Detail</strong>: Server URL &#x27;http://127.0.0.1:8001&#x27; uses plain http — should be https with HSTS.</li>
+<li><strong>Remediation</strong>: Use https:// and set Strict-Transport-Security.</li>
+</ul>
+</div>
+<div>
+<h3>Potential debug/admin endpoint exposed</h3>
+<ul><li><strong>Severity</strong>: Medium</li>
+<li><strong>Confidence</strong>: Medium</li>
+<li><strong>Check Type</strong>: info_leak</li>
+<li><strong>Endpoint</strong>: <code>GET /api/admin</code></li>
+<li><strong>Detail</strong>: Endpoint /api/admin looks like a debug/admin path exposed in spec.</li>
+<li><strong>Remediation</strong>: Remove debug endpoints from production spec or protect with auth.</li>
+</ul>
+</div>
+<div>
+<h3>Potential debug/admin endpoint exposed</h3>
+<ul><li><strong>Severity</strong>: Medium</li>
+<li><strong>Confidence</strong>: Medium</li>
+<li><strong>Check Type</strong>: info_leak</li>
+<li><strong>Endpoint</strong>: <code>GET /api/debug</code></li>
+<li><strong>Detail</strong>: Endpoint /api/debug looks like a debug/admin path exposed in spec.</li>
+<li><strong>Remediation</strong>: Remove debug endpoints from production spec or protect with auth.</li>
+</ul>
+</div>
+<div>
+<h3>Possible BOLA/IDOR (heuristic)</h3>
+<ul><li><strong>Severity</strong>: Medium</li>
+<li><strong>Confidence</strong>: Low</li>
+<li><strong>Check Type</strong>: idor</li>
+<li><strong>Endpoint</strong>: <code>GET /api/users/{id}</code></li>
+<li><strong>Detail</strong>: Endpoint /api/users/{id} returned 200 for both id=1 (54B) and id=2 (89B) without ownership context — manual verification needed.</li>
+<li><strong>Remediation</strong>: Verify authorization on object access; test with two users&#x27; tokens.</li>
+</ul>
+</div>
+<div>
+<h3>Possible SQL error in response (heuristic)</h3>
+<ul><li><strong>Severity</strong>: Medium</li>
+<li><strong>Confidence</strong>: Low</li>
+<li><strong>Check Type</strong>: injection</li>
+<li><strong>Endpoint</strong>: <code>GET /api/users/{id}</code></li>
+<li><strong>Detail</strong>: Endpoint /api/users/{id} probe with &#x27; returned 500 with SQL fragment.</li>
+<li><strong>Remediation</strong>: Use parameterized queries; sanitize inputs.</li>
+</ul>
+</div>
+<div>
+<h3>No rate limiting observed (heuristic)</h3>
+<ul><li><strong>Severity</strong>: Low</li>
+<li><strong>Confidence</strong>: Low</li>
+<li><strong>Check Type</strong>: rate_limit</li>
+<li><strong>Endpoint</strong>: <code>GET /api/users/{id}</code></li>
+<li><strong>Detail</strong>: Endpoint /api/users/{id} allowed 5 rapid requests without 429.</li>
+<li><strong>Remediation</strong>: Enable rate limiting (429 with Retry-After).</li>
+</ul>
+</div>
+<div>
+<h3>Missing X-Content-Type-Options</h3>
+<ul><li><strong>Severity</strong>: Low</li>
+<li><strong>Confidence</strong>: Medium</li>
+<li><strong>Check Type</strong>: headers</li>
+<li><strong>Endpoint</strong>: <code>GET /api/users/{id}</code></li>
+<li><strong>Detail</strong>: Endpoint /api/users/{id} missing X-Content-Type-Options: nosniff.</li>
+<li><strong>Remediation</strong>: Add X-Content-Type-Options: nosniff</li>
+</ul>
+</div>
+<div>
+<h3>Missing X-Frame-Options / CSP frame-ancestors</h3>
+<ul><li><strong>Severity</strong>: Low</li>
+<li><strong>Confidence</strong>: Low</li>
+<li><strong>Check Type</strong>: headers</li>
+<li><strong>Endpoint</strong>: <code>GET /api/users/{id}</code></li>
+<li><strong>Detail</strong>: Endpoint /api/users/{id} missing clickjacking protection.</li>
+<li><strong>Remediation</strong>: Add X-Frame-Options: DENY or CSP frame-ancestors</li>
+</ul>
+</div>
+<div>
+<h3>Server header disclosure</h3>
+<ul><li><strong>Severity</strong>: Low</li>
+<li><strong>Confidence</strong>: High</li>
+<li><strong>Check Type</strong>: headers</li>
+<li><strong>Endpoint</strong>: <code>GET /api/users/{id}</code></li>
+<li><strong>Detail</strong>: Endpoint /api/users/{id} leaks Server: &#x27;BaseHTTP/0.6 Python/3.14.10, lab-nginx/1.18&#x27; X-Powered-By: &#x27;&#x27;</li>
+<li><strong>Remediation</strong>: Remove or obscure Server / X-Powered-By headers.</li>
+</ul>
+</div>
+</body></html>
