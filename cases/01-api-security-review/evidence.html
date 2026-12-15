@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Evidence — API Security Review · bess1lie studio</title>
+<title>Evidence sheet — API Security Review · bess1lie studio</title>
 <meta name="description" content="Request and response evidence for each confirmed finding, plus the signals that were not proven.">
 <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="../../assets/fonts/JetBrainsMono-Regular.otf" as="font" type="font/otf" crossorigin>
@@ -35,23 +35,42 @@
   </div>
 </header>
 <main class="wrap report">
-<h1>Evidence sheet — API Security Review</h1>
+  <header class="report-head">
+    <p class="mono report-kicker">Case 01 · Evidence</p>
+    <h1 class="report-title">Evidence sheet — API Security Review</h1>
+    <dl class="report-meta mono">
+      <div><dt>Target</dt><dd>apihunter lab</dd></div>
+      <div><dt>Date</dt><dd>2026-12-15</dd></div>
+      <div><dt>Report</dt><dd>English</dd></div>
+      <div><dt>Contact</dt><dd>t.me/bessiliehh</dd></div>
+    </dl>
+    <ul class="stamps"><li class="stamp stamp--red">4 confirmed</li><li class="stamp stamp--dashed">2 unproven</li></ul>
+    <p class="report-links"><a href="report.html">Report</a><a href="raw/evidence.txt">Raw log</a></p>
+  </header>
+<nav class="toc" aria-label="Contents"><p class="mono toc-title">Index</p><ol><li class="toc-h2"><a href="#confirmed-1-admin-endpoint-without-authentication">Confirmed 1 — admin endpoint without authentication</a></li>
+<li class="toc-h2"><a href="#confirmed-2-another-users-record">Confirmed 2 — another user's record</a></li>
+<li class="toc-h2"><a href="#confirmed-3-debug-traceback">Confirmed 3 — debug traceback</a></li>
+<li class="toc-h2"><a href="#confirmed-4-cors-wildcard-with-credentials">Confirmed 4 — CORS wildcard with credentials</a></li>
+<li class="toc-h2"><a href="#signal-not-proof-1-sql-error">Signal, not proof 1 — SQL error</a></li>
+<li class="toc-h2"><a href="#signal-not-proof-2-bola">Signal, not proof 2 — BOLA</a></li>
+<li class="toc-h2"><a href="#numbers">Numbers</a></li></ol></nav>
+
 <p>Target: apihunter lab at <code>http://127.0.0.1:8001</code> (deliberately vulnerable).
 Full raw log: <a href="raw/evidence.txt"><code>raw/evidence.txt</code></a>. Full report: <a href="sample-report.md"><code>sample-report.md</code></a>.</p>
-<h2>Confirmed 1 — admin endpoint without authentication</h2>
+<h2 id="confirmed-1-admin-endpoint-without-authentication">Confirmed 1 — admin endpoint without authentication<a class="anchor" href="#confirmed-1-admin-endpoint-without-authentication" aria-label="Link to section">#</a></h2>
 <pre><code>$ curl -i http://127.0.0.1:8001/api/admin
 HTTP/1.0 200 OK
 ...
 {&quot;admin&quot;: true, &quot;users&quot;: [&quot;alice&quot;,&quot;bob&quot;]}
 </code></pre>
 <p>No <code>Authorization</code> header was sent. This is a fact, not a heuristic.</p>
-<h2>Confirmed 2 — another user's record</h2>
+<h2 id="confirmed-2-another-users-record">Confirmed 2 — another user's record<a class="anchor" href="#confirmed-2-another-users-record" aria-label="Link to section">#</a></h2>
 <pre><code>$ curl -i http://127.0.0.1:8001/api/users/2
 HTTP/1.0 200 OK
 ...
 {&quot;id&quot;: 2, &quot;name&quot;: &quot;bob&quot;, &quot;email&quot;: &quot;bob@lab.local&quot;, &quot;role&quot;: &quot;admin&quot;, &quot;extra&quot;: &quot;sensitive&quot;}
 </code></pre>
-<h2>Confirmed 3 — debug traceback</h2>
+<h2 id="confirmed-3-debug-traceback">Confirmed 3 — debug traceback<a class="anchor" href="#confirmed-3-debug-traceback" aria-label="Link to section">#</a></h2>
 <pre><code>$ curl -i http://127.0.0.1:8001/api/debug
 HTTP/1.0 200 OK
 ...
@@ -59,22 +78,23 @@ Traceback (most recent call last):
   File &quot;/var/www/lab/app.py&quot;, line 42, in do_GET
 Internal debug mode enabled
 </code></pre>
-<h2>Confirmed 4 — CORS wildcard with credentials</h2>
+<h2 id="confirmed-4-cors-wildcard-with-credentials">Confirmed 4 — CORS wildcard with credentials<a class="anchor" href="#confirmed-4-cors-wildcard-with-credentials" aria-label="Link to section">#</a></h2>
 <pre><code>Access-Control-Allow-Origin: *
 Access-Control-Allow-Credentials: true
 Vary: (absent)
 </code></pre>
-<h2>Signal, not proof 1 — SQL error</h2>
+<h2 id="signal-not-proof-1-sql-error">Signal, not proof 1 — SQL error<a class="anchor" href="#signal-not-proof-1-sql-error" aria-label="Link to section">#</a></h2>
 <pre><code>$ curl -i &quot;http://127.0.0.1:8001/api/search?q=%27&quot;
 HTTP/1.0 500 Internal Server Error
 ...
 SQLSTATE[42000]: Syntax error or access violation: 1064 SQL syntax error near '''
 </code></pre>
 <p>In this lab the message is static (source review). On a real target this needs error-, boolean- and time-based confirmation before it is called SQL injection.</p>
-<h2>Signal, not proof 2 — BOLA</h2>
+<h2 id="signal-not-proof-2-bola">Signal, not proof 2 — BOLA<a class="anchor" href="#signal-not-proof-2-bola" aria-label="Link to section">#</a></h2>
 <p><code>/api/users/1</code> and <code>/api/users/2</code> both returned 200 in one anonymous context. That is an authentication bypass, not proof of BOLA. BOLA needs two authenticated users: request user B's object with user A's token.</p>
-<h2>Numbers</h2>
+<h2 id="numbers">Numbers<a class="anchor" href="#numbers" aria-label="Link to section">#</a></h2>
 <p>15 raw scanner findings → 8 issues → 4 confirmed, 2 need context, 1 informational, 1 not applicable.</p>
+  <p class="report-back"><a href="../../index.html">← All cases</a></p>
 </main>
 <footer>
   <div class="wrap footer-inner">

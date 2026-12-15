@@ -7,6 +7,7 @@ Usage:
 """
 
 import pathlib
+import re
 
 import markdown
 
@@ -49,7 +50,21 @@ TEMPLATE = """<!doctype html>
   </div>
 </header>
 <main class="wrap report">
+  <header class="report-head">
+    <p class="mono report-kicker">{case} · {kind}</p>
+    <h1 class="report-title">{title}</h1>
+    <dl class="report-meta mono">
+      <div><dt>Target</dt><dd>{target}</dd></div>
+      <div><dt>Date</dt><dd>{date}</dd></div>
+      <div><dt>Report</dt><dd>{lang}</dd></div>
+      <div><dt>Contact</dt><dd>t.me/bessiliehh</dd></div>
+    </dl>
+    <ul class="stamps">{stamps}</ul>
+    <p class="report-links">{links}</p>
+  </header>
+{toc}
 {body}
+  <p class="report-back"><a href="../../index.html">← All cases</a></p>
 </main>
 <footer>
   <div class="wrap footer-inner">
@@ -62,40 +77,121 @@ TEMPLATE = """<!doctype html>
 """
 
 CASES = [
-    (
-        "cases/01-api-security-review/sample-report.md",
-        "cases/01-api-security-review/report.html",
-        "API Security Review — apihunter lab",
-        "Manual triage of a scanner run against a deliberately vulnerable API lab: confirmed, unproven and rejected findings.",
-    ),
-    (
-        "cases/01-api-security-review/evidence.md",
-        "cases/01-api-security-review/evidence.html",
-        "Evidence — API Security Review",
-        "Request and response evidence for each confirmed finding, plus the signals that were not proven.",
-    ),
-    (
-        "cases/02-graphql-dvga/report.md",
-        "cases/02-graphql-dvga/report.html",
-        "GraphQL Schema Report — DVGA",
-        "GraphQL discovery and risk classification against Damn Vulnerable GraphQL Application.",
-    ),
-    (
-        "cases/02-graphql-dvga/evidence.md",
-        "cases/02-graphql-dvga/evidence.html",
-        "Evidence — GraphQL Review",
-        "Introspection output, the unauthenticated user listing, and the heuristic findings that were not confirmed.",
-    ),
+    {
+        "source": "cases/01-api-security-review/sample-report.md",
+        "output": "cases/01-api-security-review/report.html",
+        "case": "Case 01",
+        "kind": "API review",
+        "target": "apihunter lab",
+        "date": "2026-12-15",
+        "lang": "Russian",
+        "desc": "Manual triage of a scanner run against a deliberately vulnerable API lab: confirmed, unproven and rejected findings.",
+        "stamps": [("stamp--red", "4 confirmed"), ("stamp--dashed", "2 unproven"), ("stamp--info", "15 raw")],
+        "links": [("evidence.html", "Evidence"), ("raw/report.html", "Raw tool output"), ("raw/report.sarif", "SARIF")],
+    },
+    {
+        "source": "cases/01-api-security-review/evidence.md",
+        "output": "cases/01-api-security-review/evidence.html",
+        "case": "Case 01",
+        "kind": "Evidence",
+        "target": "apihunter lab",
+        "date": "2026-12-15",
+        "lang": "English",
+        "desc": "Request and response evidence for each confirmed finding, plus the signals that were not proven.",
+        "stamps": [("stamp--red", "4 confirmed"), ("stamp--dashed", "2 unproven")],
+        "links": [("report.html", "Report"), ("raw/evidence.txt", "Raw log")],
+    },
+    {
+        "source": "cases/02-graphql-dvga/report.md",
+        "output": "cases/02-graphql-dvga/report.html",
+        "case": "Case 02",
+        "kind": "GraphQL review",
+        "target": "DVGA",
+        "date": "2026-12-15",
+        "lang": "English",
+        "desc": "GraphQL discovery and risk classification against Damn Vulnerable GraphQL Application.",
+        "stamps": [("stamp--red", "1 confirmed"), ("stamp--dashed", "8 heuristic"), ("stamp--info", "Introspection open")],
+        "links": [("evidence.html", "Evidence"), ("raw/gqlhunter.sarif", "SARIF")],
+    },
+    {
+        "source": "cases/02-graphql-dvga/evidence.md",
+        "output": "cases/02-graphql-dvga/evidence.html",
+        "case": "Case 02",
+        "kind": "Evidence",
+        "target": "DVGA",
+        "date": "2026-12-15",
+        "lang": "English",
+        "desc": "Introspection output, the unauthenticated user listing, and the heuristic findings that were not confirmed.",
+        "stamps": [("stamp--red", "1 confirmed"), ("stamp--dashed", "8 heuristic")],
+        "links": [("report.html", "Report"), ("raw/gqlhunter.sarif", "SARIF")],
+    },
 ]
+
+HEADING_RE = re.compile(r"<h([23]) id=\"([^\"]+)\">(.*?)</h\1>", re.S)
+
+
+def plain(html: str) -> str:
+    return re.sub(r"<[^>]+>", "", html).strip()
+
+
+def render(case: dict) -> None:
+    text = (ROOT / case["source"]).read_text(encoding="utf-8")
+    body = markdown.markdown(
+        text, extensions=["tables", "fenced_code", "sane_lists", "toc"]
+    )
+
+    title_match = re.search(r"<h1[^>]*>(.*?)</h1>", body, flags=re.S)
+    title = plain(title_match.group(1)) if title_match else case["kind"]
+    if title_match:
+        body = body[: title_match.start()] + body[title_match.end():]
+
+    heads = HEADING_RE.findall(body)
+    toc = ""
+    if heads:
+        items = "\n".join(
+            f'<li class="toc-h{level}"><a href="#{hid}">{plain(text)}</a></li>'
+            for level, hid, text in heads
+        )
+        toc = (
+            '<nav class="toc" aria-label="Contents">'
+            '<p class="mono toc-title">Index</p>'
+            f"<ol>{items}</ol></nav>"
+        )
+
+    def add_anchor(m: re.Match) -> str:
+        level, hid, inner = m.group(1), m.group(2), m.group(3)
+        return (
+            f'<h{level} id="{hid}">{inner}'
+            f'<a class="anchor" href="#{hid}" aria-label="Link to section">#</a></h{level}>'
+        )
+
+    body = HEADING_RE.sub(add_anchor, body)
+
+    stamps = "".join(
+        f'<li class="stamp {cls}">{label}</li>' for cls, label in case["stamps"]
+    )
+    links = "".join(f'<a href="{href}">{label}</a>' for href, label in case["links"])
+
+    page = TEMPLATE.format(
+        title=title,
+        desc=case["desc"],
+        case=case["case"],
+        kind=case["kind"],
+        target=case["target"],
+        date=case["date"],
+        lang=case["lang"],
+        stamps=stamps,
+        links=links,
+        toc=toc,
+        body=body,
+    )
+    (ROOT / case["output"]).write_text(page, encoding="utf-8")
+    print("wrote", case["output"])
 
 
 def main() -> None:
-    for source, output, title, desc in CASES:
-        text = (ROOT / source).read_text(encoding="utf-8")
-        body = markdown.markdown(text, extensions=["tables", "fenced_code", "sane_lists"])
-        page = TEMPLATE.format(title=title, desc=desc, body=body)
-        (ROOT / output).write_text(page, encoding="utf-8")
-        print("wrote", output)
+    for case in CASES:
+        render(case)
 
 
 if __name__ == "__main__":

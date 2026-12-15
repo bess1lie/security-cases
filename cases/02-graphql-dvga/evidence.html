@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Evidence — GraphQL Review · bess1lie studio</title>
+<title>Evidence sheet — GraphQL Review · bess1lie studio</title>
 <meta name="description" content="Introspection output, the unauthenticated user listing, and the heuristic findings that were not confirmed.">
 <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="../../assets/fonts/JetBrainsMono-Regular.otf" as="font" type="font/otf" crossorigin>
@@ -35,10 +35,28 @@
   </div>
 </header>
 <main class="wrap report">
-<h1>Evidence sheet — GraphQL Review</h1>
+  <header class="report-head">
+    <p class="mono report-kicker">Case 02 · Evidence</p>
+    <h1 class="report-title">Evidence sheet — GraphQL Review</h1>
+    <dl class="report-meta mono">
+      <div><dt>Target</dt><dd>DVGA</dd></div>
+      <div><dt>Date</dt><dd>2026-12-15</dd></div>
+      <div><dt>Report</dt><dd>English</dd></div>
+      <div><dt>Contact</dt><dd>t.me/bessiliehh</dd></div>
+    </dl>
+    <ul class="stamps"><li class="stamp stamp--red">1 confirmed</li><li class="stamp stamp--dashed">8 heuristic</li></ul>
+    <p class="report-links"><a href="report.html">Report</a><a href="raw/gqlhunter.sarif">SARIF</a></p>
+  </header>
+<nav class="toc" aria-label="Contents"><p class="mono toc-title">Index</p><ol><li class="toc-h2"><a href="#1-introspection-is-enabled">1. Introspection is enabled</a></li>
+<li class="toc-h2"><a href="#2-unauthenticated-user-listing-confirmed">2. Unauthenticated user listing — confirmed</a></li>
+<li class="toc-h2"><a href="#3-public-paste-metadata">3. Public paste metadata</a></li>
+<li class="toc-h2"><a href="#4-gqlhunter-heuristic-findings-8-none-confirmed">4. gqlhunter heuristic findings — 8, none confirmed</a></li>
+<li class="toc-h2"><a href="#5-numbers-that-do-not-match-at-first-glance">5. Numbers that do not match at first glance</a></li>
+<li class="toc-h2"><a href="#what-this-case-proves">What this case proves</a></li></ol></nav>
+
 <p>Target: Damn Vulnerable GraphQL Application (DVGA), local instance at <code>http://127.0.0.1:5013/graphql</code>.
 DVGA is deliberately vulnerable. This sheet shows how findings are verified, not that a production system was attacked.</p>
-<h2>1. Introspection is enabled</h2>
+<h2 id="1-introspection-is-enabled">1. Introspection is enabled<a class="anchor" href="#1-introspection-is-enabled" aria-label="Link to section">#</a></h2>
 <p>Request:</p>
 <pre><code class="language-graphql">{ __schema { queryType { name } mutationType { name } } }
 </code></pre>
@@ -46,7 +64,7 @@ DVGA is deliberately vulnerable. This sheet shows how findings are verified, not
 <pre><code class="language-json">{&quot;data&quot;:{&quot;__schema&quot;:{&quot;queryType&quot;:{&quot;name&quot;:&quot;Query&quot;},&quot;mutationType&quot;:{&quot;name&quot;:&quot;Mutations&quot;}}}}
 </code></pre>
 <p>Why it matters: the whole schema is readable without authentication. Field names, arguments and mutations come for free.</p>
-<h2>2. Unauthenticated user listing — confirmed</h2>
+<h2 id="2-unauthenticated-user-listing-confirmed">2. Unauthenticated user listing — confirmed<a class="anchor" href="#2-unauthenticated-user-listing-confirmed" aria-label="Link to section">#</a></h2>
 <p>Request:</p>
 <pre><code class="language-graphql">{ users { username } }
 </code></pre>
@@ -54,21 +72,22 @@ DVGA is deliberately vulnerable. This sheet shows how findings are verified, not
 <pre><code class="language-json">{&quot;data&quot;:{&quot;users&quot;:[{&quot;username&quot;:&quot;admin&quot;},{&quot;username&quot;:&quot;operator&quot;}]}}
 </code></pre>
 <p>No <code>Authorization</code> header was sent. This is an access-control issue, not a heuristic.</p>
-<h2>3. Public paste metadata</h2>
+<h2 id="3-public-paste-metadata">3. Public paste metadata<a class="anchor" href="#3-public-paste-metadata" aria-label="Link to section">#</a></h2>
 <p><code>{ pastes(public: true) { id title } }</code> returned 10 pastes without authentication. Whether this is a problem depends on the product: public pastes may be intended. Treated as informational until ownership rules are checked.</p>
-<h2>4. gqlhunter heuristic findings — 8, none confirmed</h2>
+<h2 id="4-gqlhunter-heuristic-findings-8-none-confirmed">4. gqlhunter heuristic findings — 8, none confirmed<a class="anchor" href="#4-gqlhunter-heuristic-findings-8-none-confirmed" aria-label="Link to section">#</a></h2>
 <p>The tool reported 8 risk findings: 2 critical IDOR candidates on <code>id</code> arguments, 4 medium and 2 info. These are name-based heuristics around <code>paste(id:)</code>, <code>deletePaste(id:)</code> and similar. They are leads. To confirm IDOR you need two users and two tokens, then request B's object with A's token.</p>
-<h2>5. Numbers that do not match at first glance</h2>
+<h2 id="5-numbers-that-do-not-match-at-first-glance">5. Numbers that do not match at first glance<a class="anchor" href="#5-numbers-that-do-not-match-at-first-glance" aria-label="Link to section">#</a></h2>
 <ul>
 <li>gqlhunter: 21 types. Live introspection: 29. The difference is 8 <code>__</code> introspection types (<code>__Schema</code>, <code>__Type</code>, <code>__Field</code>, <code>__InputValue</code>, <code>__EnumValue</code>, <code>__Directive</code>, <code>__TypeKind</code>, <code>__DirectiveLocation</code>). Both numbers are correct for different questions.</li>
 <li>gqlhunter report says mutation type <code>Mutation</code>; the live schema says <code>Mutations</code>. Worth checking in the tool's schema parser.</li>
 </ul>
-<h2>What this case proves</h2>
+<h2 id="what-this-case-proves">What this case proves<a class="anchor" href="#what-this-case-proves" aria-label="Link to section">#</a></h2>
 <ul>
 <li>I can run GraphQL discovery and a risk pass.</li>
 <li>I verify leads manually instead of copying the scanner.</li>
 <li>I separate "confirmed" from "heuristic" and say which is which.</li>
 </ul>
+  <p class="report-back"><a href="../../index.html">← All cases</a></p>
 </main>
 <footer>
   <div class="wrap footer-inner">
