@@ -3,61 +3,116 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Security cases · bess1lie</title>
-<meta name="description" content="Public security case studies: scope, evidence, triage and fixes.">
-<style>
-:root{--bg:#0b0e14;--panel:#11161f;--line:#1f2734;--text:#e6edf3;--muted:#8b98a9;--ok:#7ee787;--warn:#f0b429;--accent:#79c0ff}
-*{box-sizing:border-box}
-html,body{margin:0}
-body{background:var(--bg);color:var(--text);font:16px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif}
-a{color:var(--accent);text-decoration:none}
-a:hover{text-decoration:underline}
-.wrap{max-width:920px;margin:0 auto;padding:0 24px}
-header{padding:28px 0;border-bottom:1px solid var(--line)}
-.brand{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.95rem}
-.brand .slash{color:var(--muted)}
-.brand .dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--ok);margin-right:8px}
-main{padding:56px 0 24px}
-h1{font-size:clamp(1.7rem,4vw,2.5rem);line-height:1.15;margin:0 0 12px;letter-spacing:-.02em}
-.lede{color:var(--muted);max-width:60ch;margin:0 0 8px}
-.note{color:var(--muted);font-size:.9rem;border-left:2px solid var(--warn);padding-left:12px;margin:24px 0 40px}
-.case{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:24px;margin:0 0 20px}
-.case-head{display:flex;gap:12px;align-items:baseline;justify-content:space-between;flex-wrap:wrap}
-.kicker{font-family:ui-monospace,monospace;font-size:.75rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
-.case h2{font-size:1.25rem;margin:6px 0 8px}
-.case p{color:var(--muted);margin:0 0 16px}
-.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px}
-.chip{font-family:ui-monospace,monospace;font-size:.75rem;border:1px solid var(--line);border-radius:999px;padding:3px 10px;color:var(--muted)}
-.chip.ok{color:var(--ok);border-color:#1d3326}
-.chip.warn{color:var(--warn);border-color:#3a3018}
-.links{display:flex;gap:16px;flex-wrap:wrap;font-size:.9rem}
-footer{border-top:1px solid var(--line);padding:24px 0 40px;color:var(--muted);font-size:.85rem}
-@media(max-width:600px){.case{padding:18px}main{padding:36px 0 16px}}
-</style>
+<title>Security cases · bess1lie studio</title>
+<meta name="description" content="Public security case studies: scope, evidence, triage and fixes. No client data, no unauthorized testing.">
+<link rel="stylesheet" href="assets/style.css">
 </head>
 <body>
-<header><div class="wrap"><div class="brand"><span class="dot"></span>bess1lie <span class="slash">/</span> security-cases</div></div></header>
+
+<header class="masthead">
+  <div class="wrap">
+    <div class="topline mono">
+      <span>bess1lie studio / public case files</span>
+      <span class="stamp stamp--red">Public · no client data</span>
+    </div>
+    <h1>Security work, documented.</h1>
+    <p class="dek">Two reviews of deliberately vulnerable systems, with the raw output, the manual checks, and the findings I rejected. Nothing was tested without permission.</p>
+  </div>
+</header>
+
+<section class="summary" aria-label="At a glance">
+  <div class="wrap summary-grid">
+    <div class="stat"><span class="num">02</span><span class="mono">cases</span></div>
+    <div class="stat"><span class="num">05</span><span class="mono">confirmed</span></div>
+    <div class="stat"><span class="num">10</span><span class="mono">leads triaged</span></div>
+    <p class="summary-note">Every verdict is backed by a request and a response. The unproven ones are listed too.</p>
+  </div>
+</section>
+
 <main class="wrap">
-  <h1>Security case studies, in public.</h1>
-  <p class="lede">Scope, evidence, triage and fixes. Each case ships with the raw tool output so the conclusions can be checked, not just trusted.</p>
-  <p class="note">All targets are deliberately vulnerable labs or my own systems. No client data, no unauthorized testing.</p>
+  <section class="cases" aria-label="Cases">
 
-  <article class="case">
-    <div class="case-head"><span class="kicker">Case 01 · API</span><span class="kicker">2026-12-15</span></div>
-    <h2>API Security Review: apihunter lab</h2>
-    <p>Manual triage of a scanner run: 15 raw findings, 8 issues, 4 confirmed. Missing authentication, CORS misconfiguration, debug leak. BOLA and SQL injection were not confirmed.</p>
-    <div class="chips"><span class="chip ok">4 confirmed</span><span class="chip warn">2 need context</span><span class="chip">15 raw</span><span class="chip">SARIF + HTML + MD</span></div>
-    <div class="links"><a href="cases/01-api-security-review/sample-report.md">Read the report</a><a href="cases/01-api-security-review/evidence.md">Evidence sheet</a><a href="cases/01-api-security-review/raw/report.md">Raw tool output</a></div>
-  </article>
+    <article class="case">
+      <div class="rail mono">
+        <span class="case-no">Case 01</span>
+        <dl>
+          <dt>Type</dt><dd>API review</dd>
+          <dt>Target</dt><dd>apihunter lab</dd>
+          <dt>Date</dt><dd>2026-12-15</dd>
+          <dt>Output</dt><dd>Report · SARIF</dd>
+        </dl>
+      </div>
+      <div class="case-body">
+        <h2><a href="cases/01-api-security-review/report.html">Authentication was declared. It wasn’t enforced.</a></h2>
+        <p>15 raw scanner findings became 8 issues after manual triage: 4 confirmed, 2 left unproven. Missing authentication on admin and user endpoints, CORS with credentials, and a debug traceback.</p>
+        <ul class="stamps" aria-label="Verdicts">
+          <li class="stamp stamp--red">4 confirmed</li>
+          <li class="stamp stamp--dashed">2 need context</li>
+          <li class="stamp stamp--info">15 raw</li>
+          <li class="stamp stamp--info">SARIF</li>
+        </ul>
+        <p class="case-links">
+          <a href="cases/01-api-security-review/report.html">Read the report</a>
+          <a href="cases/01-api-security-review/evidence.html">Evidence</a>
+          <a href="cases/01-api-security-review/raw/report.html">Raw tool output</a>
+        </p>
+      </div>
+    </article>
 
-  <article class="case">
-    <div class="case-head"><span class="kicker">Case 02 · GraphQL</span><span class="kicker">2026-12-15</span></div>
-    <h2>GraphQL Review: DVGA</h2>
-    <p>Schema discovery and risk classification against Damn Vulnerable GraphQL Application. Introspection was enabled, the scanner stored 21 application types, and a manual check confirmed an unauthenticated <code>users</code> query returning <code>admin</code> and <code>operator</code>.</p>
-    <div class="chips"><span class="chip ok">1 confirmed</span><span class="chip warn">8 heuristic</span><span class="chip warn">Introspection enabled</span><span class="chip">21 app types</span></div>
-    <div class="links"><a href="cases/02-graphql-dvga/report.md">Read the report</a><a href="cases/02-graphql-dvga/evidence.md">Evidence sheet</a><a href="cases/02-graphql-dvga/raw/gqlhunter.sarif">SARIF</a></div>
-  </article>
+    <article class="case">
+      <div class="rail mono">
+        <span class="case-no">Case 02</span>
+        <dl>
+          <dt>Type</dt><dd>GraphQL review</dd>
+          <dt>Target</dt><dd>DVGA</dd>
+          <dt>Date</dt><dd>2026-12-15</dd>
+          <dt>Output</dt><dd>Report · SARIF</dd>
+        </dl>
+      </div>
+      <div class="case-body">
+        <h2><a href="cases/02-graphql-dvga/report.html">The schema answered without asking who you are.</a></h2>
+        <p>Introspection was open, and a manual query returned the user list without any Authorization header. The scanner’s 8 IDOR candidates stayed heuristics until tested with two accounts.</p>
+        <ul class="stamps" aria-label="Verdicts">
+          <li class="stamp stamp--red">1 confirmed</li>
+          <li class="stamp stamp--dashed">8 heuristic</li>
+          <li class="stamp stamp--info">Introspection enabled</li>
+          <li class="stamp stamp--info">21 app types</li>
+        </ul>
+        <p class="case-links">
+          <a href="cases/02-graphql-dvga/report.html">Read the report</a>
+          <a href="cases/02-graphql-dvga/evidence.html">Evidence</a>
+          <a href="cases/02-graphql-dvga/raw/gqlhunter.sarif">SARIF</a>
+        </p>
+      </div>
+    </article>
+
+  </section>
+
+  <section class="legend" aria-labelledby="legend-title">
+    <h2 class="mono" id="legend-title">How to read a verdict</h2>
+    <dl class="legend-grid">
+      <div>
+        <dt class="stamp stamp--red">Confirmed</dt>
+        <dd>Reproduced by hand, with the request and response included.</dd>
+      </div>
+      <div>
+        <dt class="stamp stamp--dashed">Needs context</dt>
+        <dd>Plausible, but not proven without more access, two accounts or a second role.</dd>
+      </div>
+      <div>
+        <dt class="stamp stamp--info">Informational</dt>
+        <dd>A fact with limited impact on its own. Reported, not inflated.</dd>
+      </div>
+    </dl>
+  </section>
 </main>
-<footer><div class="wrap">bess1lie · Almaty, Kazakhstan · <a href="https://t.me/bessiliehh">Telegram</a> · <a href="https://github.com/bess1lie">GitHub</a></div></footer>
+
+<footer>
+  <div class="wrap footer-inner">
+    <p class="mono">bess1lie studio · Almaty · UTC+5</p>
+    <p><a href="https://t.me/bessiliehh">Telegram</a> · <a href="https://github.com/bess1lie">GitHub</a></p>
+  </div>
+</footer>
+
 </body>
 </html>

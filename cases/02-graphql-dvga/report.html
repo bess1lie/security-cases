@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GraphQL Schema Report — DVGA · bess1lie studio</title>
+<meta name="description" content="GraphQL discovery and risk classification against Damn Vulnerable GraphQL Application.">
+<link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body>
+<header class="masthead masthead--compact">
+  <div class="wrap">
+    <div class="topline mono">
+      <a href="../../index.html">← All cases</a>
+      <span class="stamp">Public · no client data</span>
+    </div>
+  </div>
+</header>
+<main class="wrap report">
+<h1>gqlhunter — GraphQL Schema Report</h1>
+<blockquote>
+<p><strong>Disclaimer:</strong> All findings below are <strong>heuristic</strong> — based on field/argument names.
+"Potential" means manual verification is required, <em>not</em> confirmed vulnerability.
+This tool performs detection-only analysis; mutations are never executed automatically.</p>
+</blockquote>
+<p><strong>Target:</strong> http://127.0.0.1:5013/graphql
+<strong>Scan Run ID:</strong> 1
+<strong>Date:</strong> 2026-12-15 17:22:10</p>
+<hr />
+<h2>Discovered Endpoints</h2>
+<ul>
+<li><strong>http://127.0.0.1:5013/graphql</strong> — status: <code>enabled</code></li>
+</ul>
+<hr />
+<h2>Schema Overview</h2>
+<ul>
+<li><strong>Query Type:</strong> <code>Query</code></li>
+<li><strong>Mutation Type:</strong> <code>Mutation</code></li>
+<li><strong>Subscription Type:</strong> <code>—</code></li>
+<li><strong>Total Types:</strong> 21</li>
+</ul>
+<h3>Queries (12)</h3>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Return Type</th>
+<th>Args</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>audits</code></td>
+<td><code>—</code></td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>deleteAllPastes</code></td>
+<td><code>Boolean</code></td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>me</code></td>
+<td><code>UserObject</code></td>
+<td>[, {, ", n, a, m, e, ", :,  , ", t, o, k, e, n, ", ,,  , ", t, y, p, e, ", :,  , ", S, t, r, i, n, g, ", }, ]</td>
+</tr>
+<tr>
+<td><code>paste</code></td>
+<td><code>PasteObject</code></td>
+<td>[, {, ", n, a, m, e, ", :,  , ", i, d, ", ,,  , ", t, y, p, e, ", :,  , ", I, n, t, ", }, ,,  , {, ", n, a, m, e, ", :,  , ", t, i, t, l, e, ", ,,  , ", t, y, p, e, ", :,  , ", S, t, r, i, n, g, ", }, ]</td>
+</tr>
+<tr>
+<td><code>pastes</code></td>
+<td><code>—</code></td>
+<td>[, {, ", n, a, m, e, ", :,  , ", p, u, b, l, i, c, ", ,,  , ", t, y, p, e, ", :,  , ", B, o, o, l, e, a, n, ", }, ,,  , {, ", n, a, m, e, ", :,  , ", l, i, m, i, t, ", ,,  , ", t, y, p, e, ", :,  , ", I, n, t, ", }, ,,  , {, ", n, a, m, e, ", :,  , ", f, i, l, t, e, r, ", ,,  , ", t, y, p, e, ", :,  , ", S, t, r, i, n, g, ", }, ]</td>
+</tr>
+<tr>
+<td><code>readAndBurn</code></td>
+<td><code>PasteObject</code></td>
+<td>[, {, ", n, a, m, e, ", :,  , ", i, d, ", ,,  , ", t, y, p, e, ", :,  , ", I, n, t, ", }, ]</td>
+</tr>
+<tr>
+<td><code>search</code></td>
+<td><code>—</code></td>
+<td>[, {, ", n, a, m, e, ", :,  , ", k, e, y, w, o, r, d, ", ,,  , ", t, y, p, e, ", :,  , ", S, t, r, i, n, g, ", }, ]</td>
+</tr>
+<tr>
+<td><code>systemDebug</code></td>
+<td><code>String</code></td>
+<td>[, {, ", n, a, m, e, ", :,  , ", a, r, g, ", ,,  , ", t, y, p, e, ", :,  , ", S, t, r, i, n, g, ", }, ]</td>
+</tr>
+<tr>
+<td><code>systemDiagnostics</code></td>
+<td><code>String</code></td>
+<td>[, {, ", n, a, m, e, ", :,  , ", u, s, e, r, n, a, m, e, ", ,,  , ", t, y, p, e, ", :,  , ", S, t, r, i, n, g, ", }, ,,  , {, ", n, a, m, e, ", :,  , ", p, a, s, s, w, o, r, d, ", ,,  , ", t, y, p, e, ", :,  , ", S, t, r, i, n, g, ", }, ,,  , {, ", n, a, m, e, ", :,  , ", c, m, d, ", ,,  , ", t, y, p, e, ", :,  , ", S, t, r, i, n, g, ", }, ]</td>
+</tr>
+<tr>
+<td><code>systemHealth</code></td>
+<td><code>String</code></td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>systemUpdate</code></td>
+<td><code>String</code></td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>users</code></td>
+<td><code>—</code></td>
+<td>[, {, ", n, a, m, e, ", :,  , ", i, d, ", ,,  , ", t, y, p, e, ", :,  , ", I, n, t, ", }, ]</td>
+</tr>
+</tbody>
+</table>
+<h3>Mutations (7)</h3>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Return Type</th>
+<th>Args</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>createPaste</code></td>
+<td><code>CreatePaste</code></td>
+<td>[, {, ", n, a, m, e, ", :,  , ", b, u, r, n, ", ,,  , ", t, y, p, e, ", :,  , ", B, o, o, l, e, a, n, ", }, ,,  , {, ", n, a, m, e, ", :,  , ", c, o, n, t, e, n, t, ", ,,  , ", t, y, p, e, ", :,  , ", S, t, r, i, n, g, ", }, ,,  , {, ", n, a, m, e, ", :,  , ", p, u, b, l, i, c, ", ,,  , ", t, y, p, e, ", :,  , ", B, o, o, l, e, a, n, ", }, ,,  , {, ", n, a, m, e, ", :,  , ", t, i, t, l, e, ", ,,  , ", t, y, p, e, ", :,  , ", S, t, r, i, n, g, ", }, ]</td>
+</tr>
+<tr>
+<td><code>createUser</code></td>
+<td><code>CreateUser</code></td>
+<td>[, {, ", n, a, m, e, ", :,  , ", u, s, e, r, D, a, t, a, ", ,,  , ", t, y, p, e, ", :,  , ", N, O, N, _, N, U, L, L, ", }, ]</td>
+</tr>
+<tr>
+<td><code>deletePaste</code></td>
+<td><code>DeletePaste</code></td>
+<td>[, {, ", n, a, m, e, ", :,  , ", i, d, ", ,,  , ", t, y, p, e, ", :,  , ", I, n, t, ", }, ]</td>
+</tr>
+<tr>
+<td><code>editPaste</code></td>
+<td><code>EditPaste</code></td>
+<td>[, {, ", n, a, m, e, ", :,  , ", c, o, n, t, e, n, t, ", ,,  , ", t, y, p, e, ", :,  , ", S, t, r, i, n, g, ", }, ,,  , {, ", n, a, m, e, ", :,  , ", i, d, ", ,,  , ", t, y, p, e, ", :,  , ", I, n, t, ", }, ,,  , {, ", n, a, m, e, ", :,  , ", t, i, t, l, e, ", ,,  , ", t, y, p, e, ", :,  , ", S, t, r, i, n, g, ", }, ]</td>
+</tr>
+<tr>
+<td><code>importPaste</code></td>
+<td><code>ImportPaste</code></td>
+<td>[, {, ", n, a, m, e, ", :,  , ", h, o, s, t, ", ,,  , ", t, y, p, e, ", :,  , ", N, O, N, _, N, U, L, L, ", }, ,,  , {, ", n, a, m, e, ", :,  , ", p, a, t, h, ", ,,  , ", t, y, p, e, ", :,  , ", N, O, N, _, N, U, L, L, ", }, ,,  , {, ", n, a, m, e, ", :,  , ", p, o, r, t, ", ,,  , ", t, y, p, e, ", :,  , ", I, n, t, ", }, ,,  , {, ", n, a, m, e, ", :,  , ", s, c, h, e, m, e, ", ,,  , ", t, y, p, e, ", :,  , ", N, O, N, _, N, U, L, L, ", }, ]</td>
+</tr>
+<tr>
+<td><code>login</code></td>
+<td><code>Login</code></td>
+<td>[, {, ", n, a, m, e, ", :,  , ", p, a, s, s, w, o, r, d, ", ,,  , ", t, y, p, e, ", :,  , ", S, t, r, i, n, g, ", }, ,,  , {, ", n, a, m, e, ", :,  , ", u, s, e, r, n, a, m, e, ", ,,  , ", t, y, p, e, ", :,  , ", S, t, r, i, n, g, ", }, ]</td>
+</tr>
+<tr>
+<td><code>uploadPaste</code></td>
+<td><code>UploadPaste</code></td>
+<td>[, {, ", n, a, m, e, ", :,  , ", c, o, n, t, e, n, t, ", ,,  , ", t, y, p, e, ", :,  , ", N, O, N, _, N, U, L, L, ", }, ,,  , {, ", n, a, m, e, ", :,  , ", f, i, l, e, n, a, m, e, ", ,,  , ", t, y, p, e, ", :,  , ", N, O, N, _, N, U, L, L, ", }, ]</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>Risk Findings</h2>
+<table>
+<thead>
+<tr>
+<th>Severity</th>
+<th>Category</th>
+<th>Detail</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>medium</strong></td>
+<td>field_name_heuristic</td>
+<td>None</td>
+</tr>
+<tr>
+<td><strong>medium</strong></td>
+<td>field_name_heuristic</td>
+<td>None</td>
+</tr>
+<tr>
+<td><strong>critical</strong></td>
+<td>field_name_heuristic</td>
+<td>IDOR candidate args: id</td>
+</tr>
+<tr>
+<td><strong>medium</strong></td>
+<td>field_name_heuristic</td>
+<td>IDOR candidate args: id</td>
+</tr>
+<tr>
+<td><strong>info</strong></td>
+<td>field_name_heuristic</td>
+<td>None</td>
+</tr>
+<tr>
+<td><strong>info</strong></td>
+<td>field_name_heuristic</td>
+<td>None</td>
+</tr>
+<tr>
+<td><strong>medium</strong></td>
+<td>field_name_heuristic</td>
+<td>None</td>
+</tr>
+<tr>
+<td><strong>critical</strong></td>
+<td>field_name_heuristic</td>
+<td>None</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>Auth Analysis</h2>
+<p><em>No auth analysis results. Run <code>gqlhunter auth</code> first.</em></p>
+<hr />
+<p><em>Report generated by <a href="https://github.com/bess1lie/gqlhunter">gqlhunter</a> v0.3.0</em></p>
+</main>
+<footer>
+  <div class="wrap footer-inner">
+    <p class="mono">bess1lie studio · Almaty · UTC+5</p>
+    <p><a href="https://t.me/bessiliehh">Telegram</a> · <a href="https://github.com/bess1lie">GitHub</a></p>
+  </div>
+</footer>
+</body>
+</html>

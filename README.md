@@ -11,8 +11,15 @@ Public security case studies: scope, evidence, triage and fixes. Each case inclu
 
 ## View
 
-- GitHub Pages (after enabling): https://bess1lie.github.io/security-cases/
+- https://bess1lie.github.io/security-cases/
 - Or open `index.html` locally.
+
+Reports are rendered from Markdown to styled HTML with `scripts/build_reports.py`:
+
+```bash
+pip install markdown
+python scripts/build_reports.py
+```
 
 ## Disclaimer
 

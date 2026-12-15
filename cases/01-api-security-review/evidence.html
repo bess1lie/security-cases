@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Evidence — API Security Review · bess1lie studio</title>
+<meta name="description" content="Request and response evidence for each confirmed finding, plus the signals that were not proven.">
+<link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body>
+<header class="masthead masthead--compact">
+  <div class="wrap">
+    <div class="topline mono">
+      <a href="../../index.html">← All cases</a>
+      <span class="stamp">Public · no client data</span>
+    </div>
+  </div>
+</header>
+<main class="wrap report">
+<h1>Evidence sheet — API Security Review</h1>
+<p>Target: apihunter lab at <code>http://127.0.0.1:8001</code> (deliberately vulnerable).
+Full raw log: <a href="raw/evidence.txt"><code>raw/evidence.txt</code></a>. Full report: <a href="sample-report.md"><code>sample-report.md</code></a>.</p>
+<h2>Confirmed 1 — admin endpoint without authentication</h2>
+<pre><code>$ curl -i http://127.0.0.1:8001/api/admin
+HTTP/1.0 200 OK
+...
+{&quot;admin&quot;: true, &quot;users&quot;: [&quot;alice&quot;,&quot;bob&quot;]}
+</code></pre>
+<p>No <code>Authorization</code> header was sent. This is a fact, not a heuristic.</p>
+<h2>Confirmed 2 — another user's record</h2>
+<pre><code>$ curl -i http://127.0.0.1:8001/api/users/2
+HTTP/1.0 200 OK
+...
+{&quot;id&quot;: 2, &quot;name&quot;: &quot;bob&quot;, &quot;email&quot;: &quot;bob@lab.local&quot;, &quot;role&quot;: &quot;admin&quot;, &quot;extra&quot;: &quot;sensitive&quot;}
+</code></pre>
+<h2>Confirmed 3 — debug traceback</h2>
+<pre><code>$ curl -i http://127.0.0.1:8001/api/debug
+HTTP/1.0 200 OK
+...
+Traceback (most recent call last):
+  File &quot;/var/www/lab/app.py&quot;, line 42, in do_GET
+Internal debug mode enabled
+</code></pre>
+<h2>Confirmed 4 — CORS wildcard with credentials</h2>
+<pre><code>Access-Control-Allow-Origin: *
+Access-Control-Allow-Credentials: true
+Vary: (absent)
+</code></pre>
+<h2>Signal, not proof 1 — SQL error</h2>
+<pre><code>$ curl -i &quot;http://127.0.0.1:8001/api/search?q=%27&quot;
+HTTP/1.0 500 Internal Server Error
+...
+SQLSTATE[42000]: Syntax error or access violation: 1064 SQL syntax error near '''
+</code></pre>
+<p>In this lab the message is static (source review). On a real target this needs error-, boolean- and time-based confirmation before it is called SQL injection.</p>
+<h2>Signal, not proof 2 — BOLA</h2>
+<p><code>/api/users/1</code> and <code>/api/users/2</code> both returned 200 in one anonymous context. That is an authentication bypass, not proof of BOLA. BOLA needs two authenticated users: request user B's object with user A's token.</p>
+<h2>Numbers</h2>
+<p>15 raw scanner findings → 8 issues → 4 confirmed, 2 need context, 1 informational, 1 not applicable.</p>
+</main>
+<footer>
+  <div class="wrap footer-inner">
+    <p class="mono">bess1lie studio · Almaty · UTC+5</p>
+    <p><a href="https://t.me/bessiliehh">Telegram</a> · <a href="https://github.com/bess1lie">GitHub</a></p>
+  </div>
+</footer>
+</body>
+</html>

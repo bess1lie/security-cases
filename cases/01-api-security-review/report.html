@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>API Security Review — apihunter lab · bess1lie studio</title>
+<meta name="description" content="Manual triage of a scanner run against a deliberately vulnerable API lab: confirmed, unproven and rejected findings.">
+<link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body>
+<header class="masthead masthead--compact">
+  <div class="wrap">
+    <div class="topline mono">
+      <a href="../../index.html">← All cases</a>
+      <span class="stamp">Public · no client data</span>
+    </div>
+  </div>
+</header>
+<main class="wrap report">
+<h1>API Security Assessment — Sample Report</h1>
+<p><strong>Target:</strong> ApiHunter Lab API, <code>http://127.0.0.1:8001</code>
+<strong>Date:</strong> 2026-12-15
+<strong>Tester:</strong> bess1lie
+<strong>Tooling:</strong> apihunter-bess1lie 1.2.1 (discover / scan / report), curl для ручной проверки, review исходников лабы
+<strong>Scope:</strong> только локальная лаба на <code>127.0.0.1:8001</code>
+<strong>Authorization:</strong> локальная демо-лаба, принадлежит тестировщику, исходный код доступен. Сторонние системы не тестировались.
+<strong>Disclaimer:</strong> это демонстрационный отчёт на синтетической цели, а не клиентский проект. Все данные в лабе вымышлены.</p>
+<hr />
+<h2>1. Executive summary</h2>
+<p>Внешний скан выявил 15 сырых находок. После ручной проверки и группировки осталось 8 проблем: 4 подтверждены, 2 требуют дополнительного контекста, 1 информационная, 1 неприменима к продакшену.</p>
+<p>Самое серьёзное: API не требует аутентификации там, где OpenAPI её декларирует. Анонимный запрос получает админские данные и запись другого пользователя. Это не эвристика, это воспроизведено curl-ом.</p>
+<p>Следующее по важности: отладочный эндпоинт отдаёт stack trace и сообщает, что debug-режим включён. Дальше идут неверная CORS-конфигурация, отсутствующие security-заголовки и утечка версии сервера.</p>
+<p>Две находки сканера (BOLA и SQL injection) <strong>не подтверждены</strong>. В текущем виде они не доказывают уязвимость, но указывают, что проверить дальше. Это нормальный результат: сканер даёт список гипотез, отчёт пишет человек.</p>
+<hr />
+<h2>2. Scope и методология</h2>
+<p>Проверялось одно локальное API-приложение. Использовались:</p>
+<ul>
+<li>пассивный анализ OpenAPI-спеки;</li>
+<li>активные безопасные пробы apihunter в профиле <code>balanced</code>;</li>
+<li>ручное воспроизведение каждой находки через curl;</li>
+<li>сверка с исходным кодом лабы, чтобы отделить настоящую причину от симуляции ошибки;</li>
+<li>маппинг на OWASP API Security Top 10 и WSTG.</li>
+</ul>
+<p>Ограничения: без DoS, без брутфорса, без реальных учётных записей, без попыток извлечения данных за пределами одной демо-записи.</p>
+<hr />
+<h2>3. Findings summary</h2>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Finding</th>
+<th>Severity сканера</th>
+<th>Статус</th>
+<th>Итоговая severity</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>F-01</td>
+<td>Нет аутентификации на <code>/api/admin</code>, <code>/api/users/{id}</code>, <code>/api/protected</code></td>
+<td>High</td>
+<td>Подтверждено</td>
+<td><strong>High</strong></td>
+</tr>
+<tr>
+<td>F-02</td>
+<td>CORS: <code>ACAO: *</code> + <code>ACAC: true</code></td>
+<td>High</td>
+<td>Подтверждено</td>
+<td><strong>Medium</strong></td>
+</tr>
+<tr>
+<td>F-03</td>
+<td>Debug-эндпоинт отдаёт stack trace</td>
+<td>Medium</td>
+<td>Подтверждено</td>
+<td><strong>Medium</strong></td>
+</tr>
+<tr>
+<td>F-04</td>
+<td>Возможный BOLA/IDOR на <code>/api/users/{id}</code></td>
+<td>Medium</td>
+<td>Нужен контекст</td>
+<td><strong>Не подтверждено</strong></td>
+</tr>
+<tr>
+<td>F-05</td>
+<td>Возможная SQL-инъекция (<code>q='</code> → 500 + SQL fragment)</td>
+<td>Medium</td>
+<td>Нужен контекст</td>
+<td><strong>Не подтверждено</strong></td>
+</tr>
+<tr>
+<td>F-06</td>
+<td>Нет rate limiting на <code>/api/login</code></td>
+<td>Low</td>
+<td>Частично</td>
+<td><strong>Low / Info</strong></td>
+</tr>
+<tr>
+<td>F-07</td>
+<td>Нет <code>X-Content-Type-Options</code>, <code>X-Frame-Options</code>; дублируется <code>Server</code></td>
+<td>Low</td>
+<td>Подтверждено</td>
+<td><strong>Low</strong></td>
+</tr>
+<tr>
+<td>F-08</td>
+<td><code>http://</code> server URL в спеке</td>
+<td>Medium</td>
+<td>Не применимо</td>
+<td><strong>N/A (лаба)</strong></td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>4. Подробности</h2>
+<h3>F-01. Отсутствует аутентификация и авторизация на API-эндпоинтах</h3>
+<p><strong>Severity:</strong> High · <strong>OWASP API:</strong> API1/API5 · <strong>Статус:</strong> подтверждено</p>
+<p>Спека объявляет <code>bearerAuth</code>, но рантайм не проверяет токен.</p>
+<p>Доказательство:</p>
+<pre><code>GET /api/admin            → 200 {&quot;admin&quot;: true, &quot;users&quot;: [&quot;alice&quot;,&quot;bob&quot;]}
+GET /api/users/2          → 200 {&quot;id&quot;:2,&quot;name&quot;:&quot;bob&quot;,&quot;email&quot;:&quot;bob@lab.local&quot;,&quot;role&quot;:&quot;admin&quot;,&quot;extra&quot;:&quot;sensitive&quot;}
+GET /api/protected        → 200 {&quot;protected&quot;:true,&quot;data&quot;:&quot;lab-test&quot;}
+</code></pre>
+<p>Ни один запрос не содержал заголовка <code>Authorization</code>.</p>
+<p><strong>Влияние.</strong> Любой, кто может достучаться до сервиса, читает админские данные и чужие записи. В реальном приложении это утечка пользовательских данных, обход ролей и быстрый путь к полному компромиссу.</p>
+<p><strong>Рекомендация.</strong> Централизованный auth-middleware с принципом default-deny. Проверять не только аутентификацию, но и авторизацию на уровне объекта (каждый запрос сверяется с владельцем ресурса). Добавить тесты: аноним → 401, пользователь A на объект B → 403, админ → 200.</p>
+<hr />
+<h3>F-02. CORS: wildcard origin вместе с credentials</h3>
+<p><strong>Severity:</strong> Medium (сканер: High) · <strong>OWASP API:</strong> API8 · <strong>Статус:</strong> подтверждено</p>
+<pre><code>Access-Control-Allow-Origin: *
+Access-Control-Allow-Credentials: true
+Vary: (отсутствует)
+</code></pre>
+<p><strong>Почему Medium, а не High.</strong> Сервер не отражает произвольный <code>Origin</code>, он всегда отдаёт <code>*</code>. Современные браузеры не отправляют cookies при <code>ACAO: *</code>, поэтому напрямую прочитать ответ с чужим cookie нельзя. Это неверная и опасная конфигурация: она невалидна по спеке и станет критичной в момент, когда кто-то поменяет <code>*</code> на отражение origin. <code>Vary: Origin</code> тоже отсутствует, поэтому кеш может отдать чужой ответ.</p>
+<p><strong>Рекомендация.</strong> Точный allowlist origin'ов, <code>Vary: Origin</code>, убрать <code>Allow-Credentials</code>, если он не нужен.</p>
+<hr />
+<h3>F-03. Debug-эндпоинт раскрывает внутреннюю информацию</h3>
+<p><strong>Severity:</strong> Medium · <strong>OWASP API:</strong> API8 · <strong>Статус:</strong> подтверждено</p>
+<pre><code>GET /api/debug → 200
+Traceback (most recent call last):
+  File &quot;/var/www/lab/app.py&quot;, line 42, in do_GET
+Internal debug mode enabled
+</code></pre>
+<p><strong>Влияние.</strong> Путь к файлу, фрагмент кода, подтверждение debug-режима. В реальном приложении такие ответы часто тянут переменные окружения, SQL-запросы и содержимое запросов.</p>
+<p><strong>Рекомендация.</strong> Удалить эндпоинт из продакшена, выключить debug, возвращать обобщённые ошибки с request-id для поддержки.</p>
+<hr />
+<h3>F-04. Возможный BOLA/IDOR — не подтверждено</h3>
+<p><strong>Severity сканера:</strong> Medium · <strong>Статус:</strong> нужен контекст</p>
+<p>Сканер видит, что <code>id=1</code> и <code>id=2</code> оба возвращают 200 с разными телами. Но запросы шли из одного анонимного контекста. BOLA доказывается иначе: два разных аутентифицированных пользователя, и токеном A запрашивается объект B. Здесь же нет никакой аутентификации, поэтому данная находка поглощается F-01. Как отдельная BOLA она не подтверждена.</p>
+<p><strong>Что сделать.</strong> После починки аутентификации: создать пользователей A и B, взять их токены, запросить объект B токеном A. Ожидаемо 403, иначе BOLA.</p>
+<hr />
+<h3>F-05. Возможная SQL-инъекция — не подтверждено</h3>
+<p><strong>Severity сканера:</strong> Medium · <strong>Статус:</strong> нужен контекст</p>
+<pre><code>GET /api/search?q=%27 → 500
+SQLSTATE[42000]: Syntax error or access violation: 1064 SQL syntax error near '''
+</code></pre>
+<p>Ответ на кавычку — сигнал, что ввод доходит до SQL-парсера или имитирует это. Но доказательства выполнения запроса нет: в этой лабе сообщение статическое (видно по исходникам). На реальной цели проверяют error-based, boolean- и time-based полезные нагрузки, а извлечение данных делают минимальным и только после разрешения.</p>
+<p><strong>Рекомендация.</strong> Параметризованные запросы, валидация ввода, обобщённые ошибки.</p>
+<hr />
+<h3>F-06. Нет rate limiting на <code>/api/login</code></h3>
+<p><strong>Severity:</strong> Low / Info · <strong>Статус:</strong> частично</p>
+<p>5 подряд запросов вернули 200, ни одного 429. Пяти запросов мало, чтобы доказать отсутствие лимита. Нужно 50–100 попыток и проверка lockout/backoff, и только на тестовом стенде.</p>
+<p><strong>Рекомендация.</strong> Лимит по IP и аккаунту, задержка, MFA для чувствительных аккаунтов, алерты на аномалии.</p>
+<hr />
+<h3>F-07. Security-заголовки и раскрытие версии сервера</h3>
+<p><strong>Severity:</strong> Low · <strong>Статус:</strong> подтверждено</p>
+<p>Отсутствуют <code>X-Content-Type-Options: nosniff</code>, <code>X-Frame-Options</code> / <code>frame-ancestors</code>, CSP. Заголовок <code>Server</code> дублируется:</p>
+<pre><code>Server: BaseHTTP/0.6 Python/3.14.10
+Server: lab-nginx/1.18
+</code></pre>
+<p>Раскрывается версия Python и фреймворка. Для атакующего это экономит время на фингерпринт.</p>
+<p><strong>Рекомендация.</strong> Оставить один нейтральный <code>Server</code>, добавить заголовки, включить HSTS после перехода на HTTPS.</p>
+<hr />
+<h3>F-08. Cleartext HTTP в server URL</h3>
+<p><strong>Severity:</strong> N/A · <strong>Статус:</strong> не применимо</p>
+<p>Спека указывает <code>http://127.0.0.1:8001</code>. Для локальной лабы это ожидаемо. Инструмент сам помечает такие находки как лабораторные. В продакшене: HTTPS, HSTS, редирект с HTTP.</p>
+<hr />
+<h2>5. Приоритетный план исправлений</h2>
+<ol>
+<li>Auth + object-level authorization (F-01) — немедленно.</li>
+<li>Убрать debug-эндпоинт (F-03) — немедленно.</li>
+<li>CORS allowlist (F-02) — в этом спринте.</li>
+<li>Security-заголовки и Server (F-07) — быстрые правки.</li>
+<li>Rate limiting (F-06) — быстрые правки.</li>
+<li>Параметризованные запросы и общие ошибки (F-05) — до релиза.</li>
+<li>Ретест BOLA (F-04) после починки авторизации.</li>
+</ol>
+<hr />
+<h2>6. Что не проверялось</h2>
+<p>Бизнес-логика, мультитенантность с реальными токенами, загрузка файлов, SSRF, XXE, десериализация, гонки, DoS, WebSocket, мобильный клиент, инфраструктура, CVE зависимостей, социальная инженерия.</p>
+<hr />
+<h2>7. Ретест</h2>
+<p>После исправлений: повторный прогон apihunter, новый run ID, сверка с текущим отчётом. Каждая находка закрывается только с доказательством: запрос и ответ.</p>
+<hr />
+<h2>Приложение</h2>
+<ul>
+<li>Сырой отчёт инструмента: <code>raw/report.md</code>, <code>raw/report.html</code>, <code>raw/report.sarif</code></li>
+<li>Доказательства ручной проверки: <code>raw/evidence.txt</code></li>
+<li>Окружение: локальная лаба apihunter, Python 3.14.10, дата 2026-12-15</li>
+</ul>
+</main>
+<footer>
+  <div class="wrap footer-inner">
+    <p class="mono">bess1lie studio · Almaty · UTC+5</p>
+    <p><a href="https://t.me/bessiliehh">Telegram</a> · <a href="https://github.com/bess1lie">GitHub</a></p>
+  </div>
+</footer>
+</body>
+</html>

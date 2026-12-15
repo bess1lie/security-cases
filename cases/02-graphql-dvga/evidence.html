@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Evidence — GraphQL Review · bess1lie studio</title>
+<meta name="description" content="Introspection output, the unauthenticated user listing, and the heuristic findings that were not confirmed.">
+<link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body>
+<header class="masthead masthead--compact">
+  <div class="wrap">
+    <div class="topline mono">
+      <a href="../../index.html">← All cases</a>
+      <span class="stamp">Public · no client data</span>
+    </div>
+  </div>
+</header>
+<main class="wrap report">
+<h1>Evidence sheet — GraphQL Review</h1>
+<p>Target: Damn Vulnerable GraphQL Application (DVGA), local instance at <code>http://127.0.0.1:5013/graphql</code>.
+DVGA is deliberately vulnerable. This sheet shows how findings are verified, not that a production system was attacked.</p>
+<h2>1. Introspection is enabled</h2>
+<p>Request:</p>
+<pre><code class="language-graphql">{ __schema { queryType { name } mutationType { name } } }
+</code></pre>
+<p>Response:</p>
+<pre><code class="language-json">{&quot;data&quot;:{&quot;__schema&quot;:{&quot;queryType&quot;:{&quot;name&quot;:&quot;Query&quot;},&quot;mutationType&quot;:{&quot;name&quot;:&quot;Mutations&quot;}}}}
+</code></pre>
+<p>Why it matters: the whole schema is readable without authentication. Field names, arguments and mutations come for free.</p>
+<h2>2. Unauthenticated user listing — confirmed</h2>
+<p>Request:</p>
+<pre><code class="language-graphql">{ users { username } }
+</code></pre>
+<p>Response:</p>
+<pre><code class="language-json">{&quot;data&quot;:{&quot;users&quot;:[{&quot;username&quot;:&quot;admin&quot;},{&quot;username&quot;:&quot;operator&quot;}]}}
+</code></pre>
+<p>No <code>Authorization</code> header was sent. This is an access-control issue, not a heuristic.</p>
+<h2>3. Public paste metadata</h2>
+<p><code>{ pastes(public: true) { id title } }</code> returned 10 pastes without authentication. Whether this is a problem depends on the product: public pastes may be intended. Treated as informational until ownership rules are checked.</p>
+<h2>4. gqlhunter heuristic findings — 8, none confirmed</h2>
+<p>The tool reported 8 risk findings: 2 critical IDOR candidates on <code>id</code> arguments, 4 medium and 2 info. These are name-based heuristics around <code>paste(id:)</code>, <code>deletePaste(id:)</code> and similar. They are leads. To confirm IDOR you need two users and two tokens, then request B's object with A's token.</p>
+<h2>5. Numbers that do not match at first glance</h2>
+<ul>
+<li>gqlhunter: 21 types. Live introspection: 29. The difference is 8 <code>__</code> introspection types (<code>__Schema</code>, <code>__Type</code>, <code>__Field</code>, <code>__InputValue</code>, <code>__EnumValue</code>, <code>__Directive</code>, <code>__TypeKind</code>, <code>__DirectiveLocation</code>). Both numbers are correct for different questions.</li>
+<li>gqlhunter report says mutation type <code>Mutation</code>; the live schema says <code>Mutations</code>. Worth checking in the tool's schema parser.</li>
+</ul>
+<h2>What this case proves</h2>
+<ul>
+<li>I can run GraphQL discovery and a risk pass.</li>
+<li>I verify leads manually instead of copying the scanner.</li>
+<li>I separate "confirmed" from "heuristic" and say which is which.</li>
+</ul>
+</main>
+<footer>
+  <div class="wrap footer-inner">
+    <p class="mono">bess1lie studio · Almaty · UTC+5</p>
+    <p><a href="https://t.me/bessiliehh">Telegram</a> · <a href="https://github.com/bess1lie">GitHub</a></p>
+  </div>
+</footer>
+</body>
+</html>

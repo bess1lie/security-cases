@@ -194,6 +194,6 @@ Server: lab-nginx/1.18
 
 ## Приложение
 
-- Сырой отчёт инструмента: `report.md`, `report.html`, `report.sarif`
-- Доказательства ручной проверки: `evidence.txt`
+- Сырой отчёт инструмента: `raw/report.md`, `raw/report.html`, `raw/report.sarif`
+- Доказательства ручной проверки: `raw/evidence.txt`
 - Окружение: локальная лаба apihunter, Python 3.14.10, дата 2026-12-15
