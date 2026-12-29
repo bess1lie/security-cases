@@ -1,0 +1,40 @@
+{% extends "layout.html" %}
+{% block content %}
+{% set info = case[lang] %}
+{% set doc = docs[lang] %}
+{% set report = page == 'report' %}
+<article class="report">
+  <nav class="crumb"><a href="../../index.html#{{ lang }}-cases">{{ t.all }}</a>
+    {% if not report %}<a href="report.html#{{ lang }}">{{ t.return }}</a>{% endif %}
+  </nav>
+  <div class="file-label"><span>{{ t.case }} {{ case.number }}</span><b>{{ case.type }}</b><time datetime="{{ case.date }}">{{ case.date }}</time></div>
+  <h1 id="{{ doc.heading }}">{{ info.title }}</h1>
+  <p class="caption">{{ t.lab }}</p>
+  {% if report %}
+  <div class="brief">
+    <div><h2>{{ t.result }}</h2><p>{{ info.result }}</p></div>
+    <div><h2>{{ t.task }}</h2><p>{{ info.task }}</p></div>
+    <div><h2>{{ t.advice }}</h2><p>{{ info.advice }}</p></div>
+  </div>
+  <div class="actions"><a class="button" href="#{{ lang }}-technical">{{ t.tech }}</a>{{ contact(t) }}</div>
+  {% endif %}
+  <section class="technical" id="{{ lang }}-technical">
+    <div class="section-head"><h2>{{ info.get('report_label', t.full) if report else t.evidence }}</h2><span class="rule"></span></div>
+    {% if info.get('note') %}<p class="note">{{ info.note }}</p>{% endif %}
+    {% if not report or case.get('evidence') or case.get('materials') %}
+    <div class="materials">
+      {% if not report %}<a href="report.html#{{ lang }}-technical">{{ t.full }}</a>
+      {% elif case.get('evidence') %}<a href="evidence.html#{{ lang }}">{{ t.evidence }}</a>{% endif %}
+      {% for item in case.get('materials', []) %}<a href="{{ item.path }}">{{ item[lang] }}</a>{% endfor %}
+    </div>
+    {% endif %}
+    {% if doc.toc %}
+    <details><summary>{{ t.toc }}</summary>
+      <ul>{% for level, anchor, label in doc.toc %}<li class="level-{{ level }}"><a href="#{{ anchor }}">{{ label }}</a></li>{% endfor %}</ul>
+    </details>
+    {% endif %}
+    <div class="markdown">{{ doc.body }}</div>
+  </section>
+  <div class="actions"><a class="button" href="../../index.html#{{ lang }}-cases">{{ t.all }}</a>{{ contact(t) }}</div>
+</article>
+{% endblock %}

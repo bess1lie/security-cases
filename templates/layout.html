@@ -1,0 +1,55 @@
+{% macro contact(t) -%}
+<a class="contact" href="{{ telegram }}"><svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.7 3.4c-.5-.4-1.1-.3-1.7-.1L2.4 10.2c-1.2.5-1.2 1.2-.2 1.6l4.6 1.5 10.5-6.5c.5-.3.9-.1.5.3l-8.5 7.6-.3 4.4c.5 0 .7-.2 1-.5l2.3-2.2 4.7 3.5c.9.5 1.5.3 1.8-.9l3-14.2c.1-.6.2-1.1-.1-1.4Z"/></svg>{{ t.contact }}</a>
+{%- endmacro %}
+{% macro title(lang) -%}
+{% if page == 'catalog' %}{{ ui[lang].title }}{% else %}{% if page == 'evidence' %}{{ ui[lang].evidence }} · {% endif %}{{ case[lang].title }}{% endif %} · bess1lie studio
+{%- endmacro %}
+{% macro description(lang) -%}
+{{ ui[lang].training }}. {{ ui[lang].intro if page == 'catalog' else case[lang].result }}
+{%- endmacro %}
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ title('ru') }}</title>
+<meta name="description" content="{{ description('ru') }}">
+<link rel="icon" href="{{ base }}assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="{{ base }}assets/fonts/JetBrainsMono-Regular.otf" as="font" type="font/otf" crossorigin>
+<script>
+  try {
+    if (localStorage.getItem("bess-theme") === "dark") document.documentElement.dataset.theme = "dark";
+    document.documentElement.lang = (location.hash === "#legend-title" ? "ru" : location.hash.match(/^#(ru|en)(?:-|$)/)?.[1])
+      || (localStorage.getItem("bess-lang") === "en" ? "en" : "ru");
+  } catch {}
+</script>
+<link rel="stylesheet" href="{{ base }}assets/style.css">
+<script src="{{ base }}assets/app.js" defer></script>
+</head>
+<body>
+<header class="wrap top">
+  <a class="brand" href="{{ base }}index.html"><img src="{{ base }}assets/favicon.svg" alt="" width="34" height="34">bess1lie <span>studio</span></a>
+  <div class="controls">
+    <nav aria-label="Язык" data-en="{{ ui.en.language }}" data-ru="{{ ui.ru.language }}">
+      <a href="#ru" lang="ru" hreflang="ru">RU</a>
+      <a href="#en" lang="en" hreflang="en">EN</a>
+    </nav>
+    <button type="button" id="themeToggle" hidden data-en="{{ ui.en.theme }}" data-ru="{{ ui.ru.theme }}">
+      <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path class="moon" d="M20.9 13.3A9.1 9.1 0 0 1 10.7 3.1a9 9 0 1 0 10.2 10.2Z"/>
+        <g class="sun"><circle cx="12" cy="12" r="4"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2.2 2.2m11.6 11.6L20 20M4 20l2.2-2.2M17.8 6.2 20 4"/></g>
+      </svg>
+    </button>
+  </div>
+</header>
+<main class="wrap">
+{% for lang in langs %}
+{% set t = ui[lang] %}
+  <div class="edition" lang="{{ lang }}" id="{{ lang }}" data-title="{{ title(lang) }}" data-description="{{ description(lang) }}">
+    {% block content scoped %}{% endblock %}
+    <footer><span>bess1lie studio · {{ t.city }}</span><div><a href="{{ telegram }}">@bessiliehh</a><a href="https://github.com/bess1lie">GitHub</a></div></footer>
+  </div>
+{% endfor %}
+</main>
+</body>
+</html>

@@ -1,0 +1,59 @@
+[
+  {
+    "slug": "01-api-security-review",
+    "number": "01",
+    "date": "2026-12-15",
+    "type": "REST API",
+    "published": true,
+    "ru": {
+      "title": "Доступ к данным администратора",
+      "task": "Проверил, какие данные доступны посетителю без входа в учебное приложение ApiHunter Lab.",
+      "result": "Без входа в аккаунт я получил данные администратора и запись пользователя.",
+      "advice": "Проверять, вошёл ли человек в аккаунт и имеет ли он право видеть конкретную запись.",
+      "note": "В таблице отчёта замечания сгруппированы по проблемам, а в приложении — по примерам. Номера пунктов не совпадают."
+    },
+    "en": {
+      "title": "Private data visible without signing in",
+      "task": "I checked what a visitor could see in ApiHunter Lab without signing in.",
+      "result": "The service returned admin data and a user record to a visitor who was not signed in.",
+      "advice": "Restrict access to private data first. Check that the person is signed in and has permission to view the specific record.",
+      "note": "The report groups findings by issue and the appendix groups them by example. The item numbers do not match."
+    },
+    "report": {"ru": "sample-report.md", "en": "sample-report.en.md"},
+    "evidence": {"ru": "evidence.ru.md", "en": "evidence.md"},
+    "materials": [
+      {"path": "raw/report.html", "ru": "Отчёт программы", "en": "Tool report"},
+      {"path": "raw/report.sarif", "ru": "Файл SARIF", "en": "SARIF file"},
+      {"path": "raw/evidence.txt", "ru": "Журнал проверки", "en": "Review log"}
+    ]
+  },
+  {
+    "slug": "02-graphql-dvga",
+    "number": "02",
+    "date": "2026-12-15",
+    "type": "GraphQL",
+    "published": true,
+    "ru": {
+      "title": "Список пользователей без входа",
+      "task": "Проверил, что учебное приложение DVGA показывает посетителям через GraphQL.",
+      "result": "При ручной проверке я получил список пользователей, хотя не входил в аккаунт.",
+      "advice": "Определить, кому нужен список пользователей, и разрешить его просмотр только этим людям.",
+      "note": "Список пользователей — отдельное наблюдение из ручной проверки. Восемь предположений программы в отчёте ниже не подтверждены.",
+      "report_label": "Отчёт программы gqlhunter"
+    },
+    "en": {
+      "title": "User list visible without signing in",
+      "task": "I checked what visitors to the DVGA training app could see through GraphQL.",
+      "result": "The application returned a list of users without requiring sign-in. I confirmed this manually.",
+      "advice": "Decide who needs the user list and allow only those people to view it.",
+      "note": "The user list is a separate manual observation. The eight suggestions in the tool report below remain unconfirmed.",
+      "report_label": "gqlhunter tool report"
+    },
+    "report": {"ru": "report.ru.md", "en": "report.md"},
+    "evidence": {"ru": "evidence.ru.md", "en": "evidence.md"},
+    "materials": [
+      {"path": "raw/gqlhunter.sarif", "ru": "Файл SARIF", "en": "SARIF file"},
+      {"path": "raw/report.html", "ru": "Исходный отчёт", "en": "Original report"}
+    ]
+  }
+]

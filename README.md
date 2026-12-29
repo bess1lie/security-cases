@@ -1,30 +1,80 @@
 # security-cases
 
-Public security case studies: scope, evidence, triage and fixes. Each case includes the raw tool output, so the conclusions can be checked instead of trusted.
+[Учебные кейсы по безопасности API и веб-сервисов](https://bess1lie.github.io/security-cases/). Все примеры основаны на учебных приложениях. Контакт — [@bessiliehh](https://t.me/bessiliehh).
 
-## Cases
+## Сборка и просмотр
 
-| Case | Target | Tool | Result |
-|---|---|---|---|
-| [01 — API Security Review](cases/01-api-security-review/sample-report.md) | apihunter vulnerable lab | apihunter 1.2.1 | 15 raw findings → 8 issues → 4 confirmed, 2 need context |
-| [02 — GraphQL Review](cases/02-graphql-dvga/report.md) | Damn Vulnerable GraphQL Application | gqlhunter | Introspection enabled, 8 risk findings, 21 types |
+Нужен Python 3.10 или новее. Из корня проекта выполните
 
-## View
-
-- https://bess1lie.github.io/security-cases/
-- Or open `index.html` locally.
-
-Reports are rendered from Markdown to styled HTML with `scripts/build_reports.py`:
-
-```bash
-pip install markdown
-python scripts/build_reports.py
+```sh
+python3 -m venv .venv
+.venv/bin/python -m pip install -r requirements.txt
+.venv/bin/python scripts/build_reports.py
+.venv/bin/python -m http.server 8000 --bind 127.0.0.1
 ```
 
-## Disclaimer
+Откройте [локальный каталог](http://127.0.0.1:8000/). Сгенерированный сайт можно читать и через `index.html` с диска. Никаких запросов к серверу данных во время просмотра нет.
 
-All targets are deliberately vulnerable labs or systems I own. Nothing here was tested without written permission. No client data is published.
+- `content/cases.json` содержит по одной записи на учебный кейс. Название, результат и краткое описание берутся из этой записи.
+- `content/ru.json` и `content/en.json` содержат общие надписи.
+- `templates/` содержит шаблоны Jinja2. Сборщик создаёт `index.html`, `cases/<slug>/report.html` и, при наличии приложения, `cases/<slug>/evidence.html`. Эти HTML-файлы не нужно редактировать вручную.
+- В `assets/` лежат общие стили, иллюстрации, шрифты и переключатели. Оформление и анимация применяются ко всем карточкам автоматически.
 
-## Contact
+## Как добавить третий учебный кейс
 
-Telegram: [@bessiliehh](https://t.me/bessiliehh) · GitHub: [bess1lie](https://github.com/bess1lie)
+1. Создайте папку `cases/03-example/`. Добавьте в неё `report.ru.md` и `report.en.md`. Для каждого языка нужен один заголовок первого уровня. Пример структуры русского файла
+
+   ```markdown
+   # Название отчёта
+
+   ## Границы проверки
+
+   Какие материалы вошли в обзор.
+
+   ## Результаты
+
+   Подтверждённые наблюдения и ограничения.
+
+   ## Рекомендации
+
+   Что стоит исправить в первую очередь.
+   ```
+
+2. Добавьте **один объект** в массив `content/cases.json` через запятую. Ниже заготовка. Замените дату, названия и тексты своими перед сборкой.
+
+   ```json
+   {
+     "slug": "03-example",
+     "number": "03",
+     "type": "REST API",
+     "date": "2026-12-16",
+     "published": true,
+     "ru": {
+       "title": "Название кейса",
+       "task": "Что проверяли и на каком учебном приложении.",
+       "result": "Краткий проверенный итог для карточки и страницы кейса.",
+       "advice": "Рекомендация для владельца."
+     },
+     "en": {
+       "title": "Case title",
+       "task": "What the review covered and which training app was used.",
+       "result": "A short, verified result for the card and case page.",
+       "advice": "Recommendation for the owner."
+     },
+     "report": {"ru": "report.ru.md", "en": "report.en.md"}
+   }
+   ```
+
+3. Снова выполните `.venv/bin/python scripts/build_reports.py`. Проверьте каталог, переход в кейс и обе версии отчёта. Картинка, материалы и отдельная страница доказательств для этого примера не нужны.
+
+### Правила каталога
+
+- `slug` — уникальное стабильное имя папки из строчных латинских букв, цифр и дефисов. `number` — уникальный номер дела строкой. Порядок показа определяется датой от новых к старым, при равенстве — именем папки. С шести кейсов и двух типов автоматически появляются фильтры.
+- Для иллюстрации укажите `image` с путём относительно папки кейса и `image_alt` в обоих переводах. Без изображения шаблон не оставляет пустого места.
+- Для двуязычного приложения добавьте `"evidence": {"ru":"evidence.ru.md","en":"evidence.en.md"}`. Для отдельных файлов добавьте `"materials": [{"path":"raw/report.html","ru":"Отчёт программы","en":"Tool report"}]`. Сборщик проверяет их наличие. Необязательные `note` и `report_label` в обоих переводах задают пояснение и заголовок технического раздела.
+- Сохраняйте прежние имена папок, путей и заголовки Markdown. От заголовков зависят старые якоря с префиксами `ru-` и `en-`. Для стабильности закреплена версия Python-Markdown. Не используйте заголовок, создающий идентификатор `technical` — он зарезервирован для перехода из краткого итога.
+- Используйте только проверенный публичный Markdown. Сборщик допускает встроенный HTML. Флаг `published: false` исключает запись из следующей сборки, но не удаляет существующие файлы и не ограничивает доступ к ним. Не помещайте приватные материалы в репозиторий.
+
+### Перед публикацией
+
+Проверьте 320, 390, 768 и 1440 px, RU/EN, светлую и тёмную темы, клавиатуру, режим уменьшения движения и отключённый JavaScript. Без JS каталог показывает все карточки сразу, а язык выбирается ссылками. Проверяйте старые прямые ссылки и приложения, включая содержимое `raw/`. Команда сборки ничего не публикует.

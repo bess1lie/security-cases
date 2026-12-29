@@ -1,0 +1,8 @@
+{% set info = case[lang] %}
+<article class="case" data-type="{{ case.type }}">
+  <div class="file-label"><span>{{ t.case }} {{ case.number }}</span><b>{{ case.type }}</b><small>{{ t.kind }}</small></div>
+  {% if case.get('image') %}<img loading="lazy" class="preview" alt="{{ info.image_alt }}" src="cases/{{ case.slug }}/{{ case.image }}">{% endif %}
+  <h3>{{ info.title }}</h3>
+  <p>{{ info.result }}</p>
+  <a class="read" href="cases/{{ case.slug }}/report.html#{{ lang }}" aria-label="{{ t.read }} · {{ info.title }}">{{ t.read }}</a>
+</article>

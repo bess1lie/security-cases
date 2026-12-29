@@ -1,0 +1,37 @@
+{% extends "layout.html" %}
+{% block content %}
+<section class="hero">
+  <div>
+    <div class="badge">{{ t.training }}</div>
+    <h1>{{ t.heading }} <em>{{ t.subject }}</em></h1>
+    <p>{{ t.intro }}</p>
+    <p class="disclosure">{{ t.disclosure }}</p>
+    <div class="actions"><a class="button" href="#{{ lang }}-cases">{{ t.browse }}</a>{{ contact(t) }}</div>
+  </div>
+  {% include 'dossier.html' %}
+</section>
+<section class="catalog" id="{{ lang }}-cases">
+  <div class="section-head"><h2>{{ t.catalog }}</h2><span class="rule"></span><span class="count" aria-live="polite">{{ '%02d'|format(cases|length) }}</span></div>
+  {% if cases|length >= 6 and types|length > 1 %}
+  <div class="filters" role="group" aria-label="{{ t.filter }}" hidden>
+    <button type="button" data-filter="" aria-pressed="true">{{ t.every }}</button>
+    {% for kind in types %}<button type="button" data-filter="{{ kind }}" aria-pressed="false">{{ kind }}</button>{% endfor %}
+  </div>
+  {% endif %}
+  <div class="cases">
+    {% for case in cases %}{% include 'card.html' %}{% endfor %}
+  </div>
+</section>
+<details class="legend">
+  <summary id="{{ 'legend-title' if lang == 'ru' else 'en-legend-title' }}">{{ t.legend }}</summary>
+  <p>{{ t.statuses }}</p>
+</details>
+<section class="deliver">
+  <div class="section-head"><h2>{{ t.deliver }}</h2><span class="rule"></span></div>
+  <div class="columns">
+    <div><h3>{{ t.business }}</h3><p>{{ t.overview }}</p></div>
+    <div><h3>{{ t.dev }}</h3><p>{{ t.detail }}</p></div>
+  </div>
+</section>
+<section class="start"><div><h2>{{ t.start }}</h2><p>{{ t.how }}</p></div>{{ contact(t) }}</section>
+{% endblock %}
